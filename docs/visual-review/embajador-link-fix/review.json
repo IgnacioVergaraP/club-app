@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-28",
+  "browser": "Chrome Headless real, isolated profile; local Angular development; no payment session created",
+  "matrix": [
+    {
+      "label": "link-stays-open",
+      "width": 320
+    },
+    {
+      "label": "link-stays-open",
+      "width": 390
+    },
+    {
+      "label": "link-stays-open",
+      "width": 768
+    },
+    {
+      "label": "link-stays-open",
+      "width": 1280
+    }
+  ],
+  "screenshots": [
+    "link-stays-open-320.png",
+    "link-stays-open-390.png",
+    "link-stays-open-768.png",
+    "link-stays-open-1280.png"
+  ],
+  "keyboard": [],
+  "flows": {},
+  "errors": [],
+  "writes": [],
+  "httpErrors": [],
+  "checks": [],
+  "paid": false,
+  "result": "PASS"
+}
