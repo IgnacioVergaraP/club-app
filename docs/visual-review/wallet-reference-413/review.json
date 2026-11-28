@@ -1,0 +1,186 @@
+{
+  "date": "2026-11-27",
+  "browser": "Chrome Headless real, isolated profile; local Angular development; no payment session created",
+  "matrix": [
+    {
+      "label": "wallet-entries",
+      "width": 320
+    },
+    {
+      "label": "wallet-entries",
+      "width": 390
+    },
+    {
+      "label": "wallet-entries",
+      "width": 768
+    },
+    {
+      "label": "wallet-entries",
+      "width": 1280
+    },
+    {
+      "label": "wallet-qr",
+      "width": 320
+    },
+    {
+      "label": "wallet-qr",
+      "width": 390
+    },
+    {
+      "label": "wallet-qr",
+      "width": 768
+    },
+    {
+      "label": "wallet-qr",
+      "width": 1280
+    },
+    {
+      "label": "wallet-details",
+      "width": 320
+    },
+    {
+      "label": "wallet-details",
+      "width": 390
+    },
+    {
+      "label": "wallet-details",
+      "width": 768
+    },
+    {
+      "label": "wallet-details",
+      "width": 1280
+    },
+    {
+      "label": "wallet-used-qr",
+      "width": 320
+    },
+    {
+      "label": "wallet-used-qr",
+      "width": 390
+    },
+    {
+      "label": "wallet-used-qr",
+      "width": 768
+    },
+    {
+      "label": "wallet-used-qr",
+      "width": 1280
+    },
+    {
+      "label": "wallet-drinks-regression",
+      "width": 320
+    },
+    {
+      "label": "wallet-drinks-regression",
+      "width": 390
+    },
+    {
+      "label": "wallet-drinks-regression",
+      "width": 768
+    },
+    {
+      "label": "wallet-drinks-regression",
+      "width": 1280
+    },
+    {
+      "label": "wallet-history-regression",
+      "width": 320
+    },
+    {
+      "label": "wallet-history-regression",
+      "width": 390
+    },
+    {
+      "label": "wallet-history-regression",
+      "width": 768
+    },
+    {
+      "label": "wallet-history-regression",
+      "width": 1280
+    },
+    {
+      "label": "wallet-list-invitation",
+      "width": 320
+    },
+    {
+      "label": "wallet-list-invitation",
+      "width": 390
+    },
+    {
+      "label": "wallet-list-invitation",
+      "width": 768
+    },
+    {
+      "label": "wallet-list-invitation",
+      "width": 1280
+    },
+    {
+      "label": "wallet-list-qr",
+      "width": 320
+    },
+    {
+      "label": "wallet-list-qr",
+      "width": 390
+    },
+    {
+      "label": "wallet-list-qr",
+      "width": 768
+    },
+    {
+      "label": "wallet-list-qr",
+      "width": 1280
+    }
+  ],
+  "screenshots": [
+    "wallet-entries-320.png",
+    "wallet-entries-390.png",
+    "wallet-entries-768.png",
+    "wallet-entries-1280.png",
+    "wallet-qr-320.png",
+    "wallet-qr-390.png",
+    "wallet-qr-768.png",
+    "wallet-qr-1280.png",
+    "wallet-details-320.png",
+    "wallet-details-390.png",
+    "wallet-details-768.png",
+    "wallet-details-1280.png",
+    "wallet-used-qr-320.png",
+    "wallet-used-qr-390.png",
+    "wallet-used-qr-768.png",
+    "wallet-used-qr-1280.png",
+    "wallet-drinks-regression-320.png",
+    "wallet-drinks-regression-390.png",
+    "wallet-drinks-regression-768.png",
+    "wallet-drinks-regression-1280.png",
+    "wallet-history-regression-320.png",
+    "wallet-history-regression-390.png",
+    "wallet-history-regression-768.png",
+    "wallet-history-regression-1280.png",
+    "wallet-list-invitation-320.png",
+    "wallet-list-invitation-390.png",
+    "wallet-list-invitation-768.png",
+    "wallet-list-invitation-1280.png",
+    "wallet-list-qr-320.png",
+    "wallet-list-qr-390.png",
+    "wallet-list-qr-768.png",
+    "wallet-list-qr-1280.png"
+  ],
+  "keyboard": [],
+  "flows": {},
+  "errors": [],
+  "writes": [],
+  "httpErrors": [],
+  "checks": [],
+  "paid": false,
+  "result": "PASS",
+  "validation": {
+    "angular": "562/562 PASS",
+    "productionBuild": "API_URL=https://club-app-cbp5.vercel.app/api npm run build:deploy; exit 0",
+    "initialKB": 830.21,
+    "estimatedTransferKB": 176.85,
+    "walletStylesKB": 3.92,
+    "styleErrorBudgetKB": 4,
+    "deployed": false,
+    "physicalIPhoneTested": false
+  }
+}

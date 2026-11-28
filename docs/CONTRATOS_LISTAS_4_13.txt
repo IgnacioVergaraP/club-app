@@ -1,0 +1,45 @@
+CLUB VOID LISTAS — CONTRATOS FUTUROS DE BACKEND
+27-11-2026 · Diseño de conexión; NO implementa endpoints ni Supabase.
+
+FUENTES Y ENTIDADES
+Event: ID del catálogo administrativo autorizado; nombre, imagen, starts_at/ends_at, zona America/Santiago, estado.
+GuestList: id, event_id, name, capacity, opens_at, registration_closes_at, admission_until, benefit, mode/status, version. Capacidad entera positiva. Apertura < cierre de inscripción <= límite de ingreso <= fin del evento; límite de ingreso >= inicio del evento.
+Assignment: id, list_id, staff_user_id con rol rrpp, capacity, active, public_code opaco. No utilizar nombre o correo como credencial. Suma de asignaciones <= cupo de lista; una reducción no puede dejar el cupo por debajo de inscritos existentes.
+Guest/Registration: first_name, last_name, rut normalizado y correo. La política definitiva de cifrado, retención y minimización debe aprobarse antes de recopilar datos reales. No registrar RUT en URLs, logs, analítica o caches de navegador.
+Invitation: id único, registration_id, event_id, list_id, assignment_id, benefit snapshot, admission_until, status, qr_token opaco/revocable, linked_user_id opcional y estado de verificación. Correo y Wallet usan este mismo ID/token. Nunca emitir dos derechos por canal.
+Admission: id, invitation_id, event_id, staff_user_id verificado, admitted_at, idempotency_key, source y versión del registro. Un ingreso por invitación.
+EmailDelivery: invitation_id, recipient, delivery_id/job_id, pending/sent/failed, intento, timestamps y error seguro. Enviar/reintentar no crea otra invitación ni otro derecho.
+AccountLink: invitation_id, authenticated_user_id, verification_method, verified_at. Nunca confiar solo en un RUT ingresado ni en que el correo escrito coincida. Verificar control de correo o identidad según política autorizada.
+
+OPERACIONES PROPUESTAS
+GET /public/lists/:public_code -> solo evento, nombre público de lista/RRPP, condiciones, horarios, disponibilidad y estado. Nunca devolver invitados ni sus datos personales.
+POST /public/lists/:public_code/registrations {first_name,last_name,rut,email} con Idempotency-Key -> recibo de inscripción y único ID de invitación, estado de entrega y acceso limitado a la propia invitación mediante credencial de recibo. Sin exponer otra lista, RRPP o identidad al detectar un duplicado.
+GET /admin/lists, POST /admin/lists y operaciones de asignación -> autorización de administración y versiones para evitar sobrescrituras.
+GET /rrpp/assignments y /rrpp/assignments/:id/guests/stats -> RRPP autenticado y alcance por asignación. No aceptar un staff_id arbitrario del cliente como autorización.
+GET /wallet/invitations -> identidad autenticada y vinculación verificada; no tomar un user_id libre del navegador.
+POST /staff/door/validate {qr_token,event_id} -> invitación válida/usada/vencida, lista cerrada, evento incorrecto o código inválido; datos mínimos de acceso, sin RUT/correo completos. Escanear no registra ingreso.
+POST /staff/door/admit {qr_token,event_id,expected_version} con Idempotency-Key -> confirmación atómica del único ingreso, o rechazo por estado modificado. El backend decide worker, hora, permisos y estado.
+POST /invitations/:id/email-deliveries y enlace de cuenta -> servicios autorizados; la vista previa actual no ejecuta estas operaciones.
+Nombres de rutas orientativos, pendientes de decisión del arquitecto.
+
+GARANTÍAS QUE DEBE RESOLVER EL SERVIDOR
+- Autenticación y autorización por rol/evento/lista; guards o selección local no conceden permisos reales.
+- Transacción de inscripción: comprobar ventana y estados, reservar cupo de lista y RRPP, aplicar unicidad por evento/RUT normalizado y emitir una invitación. Reintento idempotente no consume otro cupo.
+- Unicidad persistente por evento e identificador normalizado; control antiabuso para evitar enumerar RUT. Un error público no debe revelar pertenencia a otras listas.
+- Transacción de ingreso: comprobar evento, vigencia, revocación y autorización de Puerta; cambiar a usada solo una vez. Dos teléfonos/canales compiten por el mismo registro, sin doble admisión.
+- Reloj autoritativo del servidor; timestamps absolutos y calendario America/Santiago, incluidas medianoche y transiciones estacionales. No confiar en Date.now del visitante.
+- Cierre de inscripciones impide nuevas reservas; no equivale por sí solo a vencer invitaciones dentro del plazo de ingreso. Un cierre administrativo/revocación explícita sí bloquea el ingreso. Esta distinción de la DEMO debe validarse como política de producción.
+- Emisión QR sin datos personales, no predecible, verificable/revocable. El token del navegador no es una firma ni autorización comercial.
+- Correos desde proveedor/backend, trazabilidad y reintentos sin duplicar derechos; informar enviado solo tras resultado verificable.
+- Auditoría de cupos, cambios de asignación e ingresos y estadísticas derivadas de esos registros, no de contadores independientes.
+- Política offline y reconciliación con resolución de conflictos. El frontend actual no garantiza validación entre teléfonos ni operación offline de Listas.
+
+CONTRATO DE REVISIÓN ACTUAL
+InvitationReceipt describe verified:false, source:local-review y emailDelivery:preview-only.
+Estado en servicios Angular únicamente; no HTTP de Listas, correo, Supabase, autenticación, firma de QR ni sincronización entre pestañas.
+Los enlaces creados abren la presentación al navegar en la misma SPA. En una pestaña/teléfono/documento nuevo no existe ese conjunto de registros y se muestra Enlace no disponible. Compartir la URL no transporta datos personales ni reconstruye el estado.
+La futura API podrá sustituir las proyecciones públicas/administrativas, la emisión y la validación conservando un único ID de invitación y un único ingreso.
+
+CORRECCIÓN 27-11-2026 — CON/SIN LISTA Y EMBAJADORES
+AdminEventDraft incorpora listsEnabled?:boolean; ausencia = false para registros anteriores. La fuente normaliza a booleano explícito. Con lista no crea automáticamente ninguna lista. Creación de listas exige evento publicado, listsEnabled=true y no finalizado. Desactivar el indicador bloquea inscripción y admisión pendientes conservando registros; reactivarlo respeta horarios, cancelaciones y uso anteriores. En un backend futuro esta condición debe verificarse en servidor de forma transaccional.
+El nombre visible del rol es Embajador, plural Embajadores; ruta /embajadores y alias /rrpp. Se conservan claves internas rrpp/rrppName por compatibilidad. No se añadió persistencia o sincronización.

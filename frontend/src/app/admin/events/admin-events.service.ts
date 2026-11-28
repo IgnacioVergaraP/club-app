@@ -9,7 +9,7 @@ import { eventEndDate, scheduleSignature, validEventPeriod } from './admin-event
 // Lista explícita: no arrastrar ventas, pedidos, QR u otras propiedades históricas.
 const payload = (value: AdminEventDraft): AdminEventDraft => ({
   name:value.name.trim(), description:value.description.trim(), date:value.date, startsAt:value.startsAt,
-  endsAt:value.endsAt, endsNextDay:value.endsNextDay, endsOn:eventEndDate(value), image:value.image,status:value.status,
+  endsAt:value.endsAt, endsNextDay:value.endsNextDay, endsOn:eventEndDate(value), image:value.image,status:value.status, listsEnabled:value.listsEnabled===true,
   ticketTypes:value.ticketTypes.map(type=>({name:type.name.trim(),priceClp:type.priceClp,capacity:type.capacity,maxPerPurchase:type.maxPerPurchase,status:type.status}))
 });
 const copy = (event: AdminEvent): AdminEvent => ({...payload(event),id:event.id,isDemo:true,...(event.requiresDateReview?{requiresDateReview:true,duplicatedSchedule:event.duplicatedSchedule}:{})});

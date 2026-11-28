@@ -1,0 +1,352 @@
+{
+  "date": "2026-11-28",
+  "browser": "Chrome Headless real, isolated profile; local Angular development; no payment session created",
+  "matrix": [
+    {
+      "label": "upcoming",
+      "width": 320
+    },
+    {
+      "label": "upcoming",
+      "width": 390
+    },
+    {
+      "label": "upcoming",
+      "width": 768
+    },
+    {
+      "label": "upcoming",
+      "width": 1280
+    },
+    {
+      "label": "list-menu",
+      "width": 320
+    },
+    {
+      "label": "list-menu",
+      "width": 390
+    },
+    {
+      "label": "list-menu",
+      "width": 768
+    },
+    {
+      "label": "list-menu",
+      "width": 1280
+    },
+    {
+      "label": "past",
+      "width": 320
+    },
+    {
+      "label": "past",
+      "width": 390
+    },
+    {
+      "label": "past",
+      "width": 768
+    },
+    {
+      "label": "past",
+      "width": 1280
+    },
+    {
+      "label": "detail-published",
+      "width": 320
+    },
+    {
+      "label": "detail-published",
+      "width": 390
+    },
+    {
+      "label": "detail-published",
+      "width": 768
+    },
+    {
+      "label": "detail-published",
+      "width": 1280
+    },
+    {
+      "label": "detail-menu",
+      "width": 320
+    },
+    {
+      "label": "detail-menu",
+      "width": 390
+    },
+    {
+      "label": "detail-menu",
+      "width": 768
+    },
+    {
+      "label": "detail-menu",
+      "width": 1280
+    },
+    {
+      "label": "detail-draft-empty",
+      "width": 320
+    },
+    {
+      "label": "detail-draft-empty",
+      "width": 390
+    },
+    {
+      "label": "detail-draft-empty",
+      "width": 768
+    },
+    {
+      "label": "detail-draft-empty",
+      "width": 1280
+    },
+    {
+      "label": "detail-cancelled",
+      "width": 320
+    },
+    {
+      "label": "detail-cancelled",
+      "width": 390
+    },
+    {
+      "label": "detail-cancelled",
+      "width": 768
+    },
+    {
+      "label": "detail-cancelled",
+      "width": 1280
+    },
+    {
+      "label": "wizard-schedule-regression",
+      "width": 320
+    },
+    {
+      "label": "wizard-schedule-regression",
+      "width": 390
+    },
+    {
+      "label": "wizard-schedule-regression",
+      "width": 768
+    },
+    {
+      "label": "wizard-schedule-regression",
+      "width": 1280
+    },
+    {
+      "label": "detail-new-published",
+      "width": 320
+    },
+    {
+      "label": "detail-new-published",
+      "width": 390
+    },
+    {
+      "label": "detail-new-published",
+      "width": 768
+    },
+    {
+      "label": "detail-new-published",
+      "width": 1280
+    },
+    {
+      "label": "client-noches-regression",
+      "width": 320
+    },
+    {
+      "label": "client-noches-regression",
+      "width": 390
+    },
+    {
+      "label": "client-noches-regression",
+      "width": 768
+    },
+    {
+      "label": "client-noches-regression",
+      "width": 1280
+    },
+    {
+      "label": "detail-with-list",
+      "width": 320
+    },
+    {
+      "label": "detail-with-list",
+      "width": 390
+    },
+    {
+      "label": "detail-with-list",
+      "width": 768
+    },
+    {
+      "label": "detail-with-list",
+      "width": 1280
+    },
+    {
+      "label": "wallet-regression",
+      "width": 320
+    },
+    {
+      "label": "wallet-regression",
+      "width": 390
+    },
+    {
+      "label": "wallet-regression",
+      "width": 768
+    },
+    {
+      "label": "wallet-regression",
+      "width": 1280
+    },
+    {
+      "label": "door-regression",
+      "width": 320
+    },
+    {
+      "label": "door-regression",
+      "width": 390
+    },
+    {
+      "label": "door-regression",
+      "width": 768
+    },
+    {
+      "label": "door-regression",
+      "width": 1280
+    },
+    {
+      "label": "detail-long-incomplete",
+      "width": 320
+    },
+    {
+      "label": "detail-long-incomplete",
+      "width": 390
+    },
+    {
+      "label": "detail-long-incomplete",
+      "width": 768
+    },
+    {
+      "label": "detail-long-incomplete",
+      "width": 1280
+    },
+    {
+      "label": "list-long-title",
+      "width": 320
+    },
+    {
+      "label": "list-long-title",
+      "width": 390
+    },
+    {
+      "label": "list-long-title",
+      "width": 768
+    },
+    {
+      "label": "list-long-title",
+      "width": 1280
+    },
+    {
+      "label": "detail-missing",
+      "width": 320
+    },
+    {
+      "label": "detail-missing",
+      "width": 390
+    },
+    {
+      "label": "detail-missing",
+      "width": 768
+    },
+    {
+      "label": "detail-missing",
+      "width": 1280
+    }
+  ],
+  "screenshots": [
+    "upcoming-320.png",
+    "upcoming-390.png",
+    "upcoming-768.png",
+    "upcoming-1280.png",
+    "list-menu-320.png",
+    "list-menu-390.png",
+    "list-menu-768.png",
+    "list-menu-1280.png",
+    "past-320.png",
+    "past-390.png",
+    "past-768.png",
+    "past-1280.png",
+    "detail-published-320.png",
+    "detail-published-390.png",
+    "detail-published-768.png",
+    "detail-published-1280.png",
+    "detail-menu-320.png",
+    "detail-menu-390.png",
+    "detail-menu-768.png",
+    "detail-menu-1280.png",
+    "detail-draft-empty-320.png",
+    "detail-draft-empty-390.png",
+    "detail-draft-empty-768.png",
+    "detail-draft-empty-1280.png",
+    "detail-cancelled-320.png",
+    "detail-cancelled-390.png",
+    "detail-cancelled-768.png",
+    "detail-cancelled-1280.png",
+    "wizard-schedule-regression-320.png",
+    "wizard-schedule-regression-390.png",
+    "wizard-schedule-regression-768.png",
+    "wizard-schedule-regression-1280.png",
+    "detail-new-published-320.png",
+    "detail-new-published-390.png",
+    "detail-new-published-768.png",
+    "detail-new-published-1280.png",
+    "client-noches-regression-320.png",
+    "client-noches-regression-390.png",
+    "client-noches-regression-768.png",
+    "client-noches-regression-1280.png",
+    "detail-with-list-320.png",
+    "detail-with-list-390.png",
+    "detail-with-list-768.png",
+    "detail-with-list-1280.png",
+    "wallet-regression-320.png",
+    "wallet-regression-390.png",
+    "wallet-regression-768.png",
+    "wallet-regression-1280.png",
+    "door-regression-320.png",
+    "door-regression-390.png",
+    "door-regression-768.png",
+    "door-regression-1280.png",
+    "detail-long-incomplete-320.png",
+    "detail-long-incomplete-390.png",
+    "detail-long-incomplete-768.png",
+    "detail-long-incomplete-1280.png",
+    "list-long-title-320.png",
+    "list-long-title-390.png",
+    "list-long-title-768.png",
+    "list-long-title-1280.png",
+    "detail-missing-320.png",
+    "detail-missing-390.png",
+    "detail-missing-768.png",
+    "detail-missing-1280.png"
+  ],
+  "keyboard": [],
+  "flows": {
+    "cardHeights": [
+      144,
+      144
+    ]
+  },
+  "errors": [],
+  "writes": [],
+  "httpErrors": [],
+  "checks": [],
+  "paid": false,
+  "result": "PASS",
+  "validation": {
+    "angularBefore": "568/568 PASS",
+    "angularAfter": "578/578 PASS",
+    "developmentBuild": "PASS; 2.24 MB initial",
+    "deploymentBuild": "PASS; 840.64 kB initial, estimated transfer 178.68 kB",
+    "listStylesKB": 2.96,
+    "detailStylesKB": 3.72,
+    "errorStyleBudgetKB": 4,
+    "deployed": false,
+    "physicalIPhoneTested": false
+  }
+}

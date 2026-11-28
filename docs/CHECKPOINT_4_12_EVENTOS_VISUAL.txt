@@ -1,0 +1,108 @@
+CLUB VOID — CHECKPOINT DE CORRECCIÓN VISUAL DE EVENTOS
+Listado y detalle administrativos — frontend responsive
+Fecha de cierre: 28-11-2026
+
+1. OBJETIVO Y ESTADO
+Implementado el rediseño del listado y el detalle de Eventos a partir de las dos referencias móviles del Product Owner. Corrección visual dentro del frontend existente, no una nueva subetapa comercial.
+Estado: suite Angular final 578/578, builds desarrollo y despliegue local aprobados, revisión Chrome a 320/390/768/1280 px. Pendiente revisión del Product Owner/arquitecto. Trabajo detenido, sin commit, push ni despliegue.
+Se mantienen Angular 17, NgModules/standalone:false, servicios, modelos, estados, datos en memoria y wizard de cuatro pasos. Sin modificaciones de Flask, Fintoc, Supabase, autenticación, dependencias o presupuestos de compilación.
+
+2. PROBLEMA ORIGINAL Y REFERENCIAS
+El listado apilaba fotografías grandes, descripción, entradas, precios, enlaces y selector de estado por registro. El detalle compartía estilos con el listado y presentaba información extensa con poca jerarquía.
+Referencias aprobadas: «Gestión de eventos en Club VOID.png» y «Pantalla de evento Club VOID-2.png», aportadas por el Product Owner. Se inspeccionaron componentes, servicios, validadores, fechas, fuentes de Noches/Listas, navegación, wizard, iconos y pruebas antes de modificar.
+El árbol ya contenía avances previos sin commit, incluidos Listas/Embajadores y Wallet. El inventario de esta corrección no equivale a todo el diff de Git desde HEAD y no atribuye esos trabajos anteriores a este rediseño.
+
+3. LISTADO DE EVENTOS
+- Tarjetas horizontales oscuras: miniatura lateral, nombre, inicio resumido, estado y menú de tres puntos. Se retiró de la vista permanente la descripción, precios, cantidad de tipos de entrada, botones grandes y selector de estado.
+- El enlace del título extiende su área sobre la tarjeta para abrir el detalle mediante tacto o mouse. Sigue siendo un enlace accesible por teclado; el menú es un control hermano con prioridad de interacción. No hay botones o enlaces anidados dentro de otro control.
+- Para fechas que cruzan medianoche se muestra término compacto, por ejemplo «→ 06:00 (+1 día)»; el nombre accesible contiene la fecha completa. Otras fechas de término conservan la presentación explícita. No se cambian los campos ni el cálculo del calendario.
+- Próximos/Pasados conservan clasificación, orden y actualización temporal anteriores. Borradores incompletos conservan el tratamiento existente. Los conteos de las dos pestañas se calculan desde la misma fuente; no se añadieron filtros ni KPIs.
+- Se conserva el botón flotante circular + en la esquina inferior derecha, con nombre accesible «Crear evento», destino al wizard existente y espacio inferior en el listado. No se adoptó el botón rectangular de la referencia.
+- Altura de tarjetas adaptable al contenido: los títulos largos se envuelven y la tarjeta crece, sin recorte o altura fija del registro. La fotografía mantiene recorte object-fit:cover.
+
+4. MENÚ DE ACCIONES
+Nuevo componente de presentación compartido por listado y detalle:
+- Desplegable nativo details/summary con tres puntos y nombre «Acciones de [evento]».
+- Ver detalles, Editar evento, Duplicar evento y selector Cambiar estado.
+- Acceso con Enter, Tab, tacto/mouse, Escape para cerrar y recuperar foco; clic fuera cierra el menú. Foco visible.
+- Se reutilizan AdminEventsService.duplicate/changeStatus y sus errores/validaciones. Las opciones inválidas se deshabilitan mediante el validador existente; la publicación de una copia con fecha pendiente de revisión permanece bloqueada. Los errores del servicio siguen controlados.
+- No se incorporaron nuevas reglas ni confirmaciones comerciales. No existía confirmación adicional de cambio de estado en este flujo; no se simula una nueva.
+- Se corrigió durante la revisión el apilamiento: el menú abierto se coloca por encima de los controles de las tarjetas siguientes, evitando que otros tres puntos aparezcan sobre sus opciones.
+
+5. DETALLE DEL EVENTO
+- Encabezado compacto «Detalle del evento», flecha «Volver a Eventos» y el mismo menú secundario.
+- Portada panorámica con borde y esquinas redondeadas; usa la fotografía del registro. Estado sobre la portada y logo procedente de CLUB_CONFIG.
+- Nombre destacado, inicio/término, nombre del club configurado y referencia breve America/Santiago. No se inventó una dirección.
+- Acción principal Editar evento conectada al wizard. No hay botón Publicar cuando ya está publicado; los cambios de estado permanecen en el menú.
+- Sección Información del evento con filas para descripción, fechas, estado, visibilidad real en Noches y listas. Se conservan advertencias breves de revisión/ausencia de derechos comerciales y aviso de actualización de fecha en copias.
+- Sección Tipos de entrada: nombre, precio CLP, estado configurado, cupo y máximo por compra desde el registro. Los datos incompletos muestran pendientes y los precios cero se conservan.
+- Vacío: «Todavía no hay tipos de entrada configurados», con enlace real al editor. «Configurar» abre el wizard existente; no crea una operación nueva de agregado rápido ni pretende abrir directamente un paso que la ruta actual no admite.
+- ID inexistente: estado Evento no disponible con regreso al listado.
+
+6. FUENTES DE DATOS Y LÍMITES DEL DETALLE
+No se modificaron AdminEventsService, el modelo de eventos, sus validaciones, datos semilla ni PresentationBridgeService en esta corrección.
+Visibilidad: el detalle consulta EventsService y aplica el mismo criterio temporal de presentación que Noches. Usa el vínculo existente del registro admin-demo-event-001 con demo-void-sessions; los registros nuevos mantienen su ID. No deduce visibilidad solo del estado Publicado.
+La fuente semilla administrativa y el catálogo semilla del cliente tienen fechas distintas para VOID Sessions hasta que se guarda su presentación. Por eso un registro administrativo publicado puede mostrar «No» en Visible en Noches. Se comprobó que guardar mediante el servicio existente actualiza la presentación y que un evento nuevo publicado aparece y deja de aparecer al cancelarlo. No se reescribieron fixtures para forzar coincidencias.
+Listas: se leen GuestListsService.view$ y listsEnabled. Se muestra Sin lista, o cantidad de listas asociadas al ID y cuántas están abiertas; el enlace Ver listas va a la pantalla administrativa existente. No se inventan listas o cupos ni se cambia la inscripción/admisión.
+No se añadieron cifras de entradas vendidas, ingresos o capacidad global ni actividad reciente: las referencias no constituyen una fuente verificable de esas operaciones.
+Las fechas de presentación reutilizan eventInstant y America/Santiago. Fechas incompletas o inexistentes por DST muestran Programación pendiente. El criterio de visibilidad de Noches conserva su calendario UTC−3 actual; este rediseño no cambia esa regla existente.
+
+7. RESPONSIVIDAD Y ACCESIBILIDAD
+Móvil 320/390 px: miniatura lateral compacta, títulos que envuelven, menú dentro del ancho disponible, controles táctiles de 44 px y detalle en una columna. Las filas del detalle y los precios reordenan su contenido cuando falta espacio.
+Tablet 768 px: tarjetas horizontales y detalle en una columna.
+Escritorio 1280 px: sidebar/header conservados, listado compacto con estado alineado lateralmente e información/tipos de entrada en dos columnas. Ancho máximo evita estirar en exceso el detalle.
+Pestañas con selección, controles de panel, navegación por flechas/Home/End y foco; enlaces descriptivos y menú con retorno del foco mediante Escape. No se anidan controles interactivos.
+Se revisaron títulos de 100 caracteres sin espacios y borradores sin fecha. Sin scroll horizontal en las comprobaciones capturadas. Las pruebas no equivalen a una auditoría WCAG completa ni a validación física de Safari/iOS.
+
+8. ARCHIVOS DE ESTA CORRECCIÓN
+Creados:
+- frontend/src/app/admin/events/admin-event-actions.component.ts
+- frontend/src/app/admin/events/admin-event-actions.component.html
+- frontend/src/app/admin/events/admin-event-actions.component.scss
+- frontend/src/app/admin/events/admin-event-presentation.ts
+- frontend/src/app/admin/events/admin-event-detail.component.scss
+- frontend/src/app/admin/events/admin-events-visual.spec.ts
+- docs/CHECKPOINT_4_12_EVENTOS_VISUAL.txt
+- docs/visual-review/events-visual-412/ (scripts, resultados y capturas).
+Modificados:
+- frontend/src/app/admin/events/admin-events.component.ts/.html/.scss
+- frontend/src/app/admin/events/admin-event-detail.component.ts/.html
+- frontend/src/app/admin/admin.module.ts (declaración del componente de acciones).
+- frontend/src/app/admin/admin-routing.spec.ts (texto/selector de la nueva presentación).
+Los cambios previos de Con/Sin lista en wizard/modelo/servicio y los cambios de Wallet no se vuelven a contabilizar aquí. No se modificó el layout global, el cliente o el escáner durante esta corrección.
+
+9. PRUEBAS AUTOMATIZADAS
+Antes de editar: npm test -- --watch=false --browsers=ChromeHeadless → 568/568 aprobadas.
+Después, versión final: mismo comando → 578/578 aprobadas. Diez pruebas nuevas de presentación y acciones, más ajuste del contrato visual de la prueba de navegación existente.
+Cobertura específica: tarjeta resumida/enlace, conteos reales, FAB, horario +1 día, menú/Escape/clic fuera/foco, edición/duplicación, publicación inválida deshabilitada, cambio de estado mediante servicio, detalle/regreso, portada/estado/precios, vacío/sin ID, datos de listas, visibilidad desde fuente real, teclado en pestañas y presentación de fechas/DST.
+La suite completa conserva las pruebas previas de clasificación de noches en curso/pasadas, validación y copias del wizard, publicación local, cliente, Wallet/QR/PIN, Puerta, Listas/Embajadores y demás administración. Proveedor simulado cuando corresponde; no se ejecutaron pagos ni pruebas comerciales.
+
+10. BUILDS FINALES
+Desde frontend:
+- npm run build -- --configuration development: aprobado; inicial 2,24 MB; módulo administrativo lazy 874,21 kB.
+- API_URL=https://club-app-cbp5.vercel.app/api npm run build:deploy: aprobado localmente; inicial 840,64 kB, transferencia estimada 178,68 kB; módulo administrativo lazy 468,63 kB.
+El comando build:deploy genera/compila configuración de despliegue, pero NO publica en Vercel.
+Advertencias: inicial sobre 500 kB; listado SCSS 2,96 kB y detalle 3,72 kB sobre aviso de 2 kB, ambos bajo error de 4 kB; otras advertencias SCSS conocidas, jsQR CommonJS y dos selectores Bootstrap omitidos por optimizador. No se elevaron presupuestos ni hubo errores bloqueantes en el build final.
+git diff --check sin errores.
+
+11. EVIDENCIA VISUAL Y RECORRIDOS
+Carpeta: docs/visual-review/events-visual-412/.
+- review.cjs y review.json: 64 combinaciones de pantalla/ancho y 64 capturas a 320/390/768/1280 px.
+- Estados: Próximos, Pasados, menú del listado, detalle publicado con entradas, menú del detalle, borrador sin entradas, cancelado, wizard/horario, evento nuevo publicado, Noches, detalle con lista, Wallet, Puerta, borrador con título largo/sin fecha, listado con título largo e ID inexistente.
+- full-details.cjs y full-details.json: 3 capturas adicionales de página completa (publicado a 390/1280 y borrador vacío a 390), para documentar también los tipos de entrada bajo el primer pliegue. Total: 67 capturas finales.
+- Teclado real para abrir menú con Enter y cerrar con Escape, foco recuperado, cierre por clic fuera y comprobación de que el menú abierto queda encima de otros controles.
+- Flujo real de SPA: tarjeta → detalle → regreso, editar, duplicar con aviso de revisión de fecha, FAB → cuatro pasos → crear evento con entrada → publicar → comprobar aparición en Noches → cancelar → comprobar retirada. Preparación explícita de ejemplo local con lista para leer conteos de su evento.
+- Cero errores de consola, respuestas HTTP >=400 o escrituras HTTP capturadas en los recorridos finales. No se creó una sesión de pago Fintoc.
+Chrome Headless real con perfil temporal. Las altas/modificaciones del recorrido son registros sintéticos de esa SPA y desaparecen al cerrarla; no se publicaron datos del proyecto.
+
+12. DIFERENCIAS RESPECTO DE LAS REFERENCIAS Y PENDIENTES
+- Se conserva FAB circular + por instrucción expresa, en lugar de Crear evento rectangular.
+- Nombres, fotografías, fechas, precios, cupos, estados y cantidades son los existentes; no se copian las cifras ni el estado Programado ilustrado, que no existe en el modelo de eventos.
+- Se omiten KPIs y actividad sin fuente, la dirección ficticia y una acción Publicar redundante para eventos publicados.
+- Se conserva el header y la barra de revisión administrativa actuales para no alterar otras secciones; no se replica la barra de estado ni el marco del teléfono del mockup.
+- La programación muestra el término siguiente de manera compacta y accesible; el detalle conserva fechas completas. Con listas se muestran conteos verificables, sin afirmar derechos comerciales.
+- No hay persistencia/sincronización entre dispositivos, autorización comercial, ventas/emisión reales o auditoría transaccional. Las limitaciones DEMO anteriores siguen vigentes.
+Pendiente aprobación visual del Product Owner y revisión del arquitecto. Prueba física en iPhone/Android y auditoría completa de accesibilidad continúan pendientes. No se repitieron suites Flask o pruebas offline PWA para un cambio exclusivamente administrativo de presentación; no se presentan resultados históricos como nuevos.
+
+13. CIERRE
+Se entrega exclusivamente el rediseño responsive del listado y detalle de Eventos. No se inicia otra subetapa. Sin nuevas dependencias, cambios de backend/pagos, commit, push ni despliegue automático.

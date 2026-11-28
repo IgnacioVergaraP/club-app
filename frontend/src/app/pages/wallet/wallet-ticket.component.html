@@ -1,0 +1,23 @@
+<section class="wallet ticket-screen" *ngIf="view$|async as view" aria-labelledby="ticket-screen-title">
+  <header class="ticket-screen-header"><a routerLink="/wallet" class="ticket-back" aria-label="Volver a mis entradas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m14 5-7 7 7 7M7 12h14"/></svg></a><h1 #screenHeading id="ticket-screen-title" tabindex="-1">{{view.qr?'Código QR':'Detalles de la entrada'}}</h1></header>
+  <p *ngIf="view.loading" role="status" class="state">Cargando tu entrada…</p>
+  <div *ngIf="view.error" role="alert" class="empty-state"><h2>No pudimos cargar la entrada.</h2><button type="button" (click)="retry()">Reintentar</button></div>
+  <ng-container *ngIf="!view.loading&&!view.error">
+    <article class="ticket-card" *ngIf="view.ticket as ticket; else missing">
+      <div class="ticket-cover"><img [src]="ticket.event.imageUrl || 'assets/events/void-orbit.svg'" alt="" width="640" height="180"></div>
+      <div class="ticket-body"><div class="record-heading"><h2>{{ticket.event.name}}</h2><span class="status" [ngClass]="ticket.status">{{labels[ticket.status]}}</span></div><p class="ticket-type">{{ticket.accessKind==='guest-list'?'Invitación por lista':'Entrada '+ticket.ticketType}}</p>
+        <p class="ticket-reference">{{ticket.reference|referenceLabel}}</p>
+        <p *ngIf="ticket.invitationState==='closed'" class="notice" role="status">Lista cerrada · Invitación no disponible.</p>
+        <ng-container *ngIf="view.qr; else information">
+          <app-invitation-qr *ngIf="ticket.qrPayload" [payload]="ticket.qrPayload" [stateLabel]="ticket.status==='available'?'':labels[ticket.status]"/>
+          <app-demo-qr *ngIf="!ticket.qrPayload" [reference]="ticket.reference" [status]="ticket.status" [statusLabel]="ticket.status==='available'?'':labels[ticket.status]"/>
+          <p class="ticket-help" *ngIf="ticket.benefit">{{ticket.benefit}}</p>
+          <a class="ticket-other-view" [routerLink]="['/wallet/entradas',ticket.id]" [queryParams]="{vista:'detalles'}">Ver detalles de la entrada →</a>
+        </ng-container>
+        <ng-template #information><dl><div><dt>Tipo</dt><dd>{{ticket.accessKind==='guest-list'?'Invitación por lista':'Entrada comprada · demostración'}} · {{ticket.ticketType}}</dd></div><div><dt>Estado ilustrativo</dt><dd>{{labels[ticket.status]}}</dd></div><div><dt>Fecha y horario</dt><dd>{{ticket.event.startsAt|date:'dd MMM yyyy · HH:mm':'-0300':'es-CL'}} · UTC−3</dd></div><div *ngIf="ticket.benefit"><dt>Condiciones de ingreso</dt><dd>{{ticket.benefit}}</dd></div><div><dt>Referencia del evento</dt><dd>{{ticket.event.id|referenceLabel}}</dd></div></dl><a class="ticket-other-view primary" [routerLink]="['/wallet/entradas',ticket.id]" [queryParams]="{vista:'qr'}">Ver QR</a></ng-template>
+        <p class="ticket-help">Este ejemplo no representa una entrada emitida ni acredita un pago o ingreso.</p>
+      </div>
+    </article>
+    <ng-template #missing><div class="empty-state" role="status"><h2>Entrada no disponible</h2><p>No se encuentra en tu Wallet. Las invitaciones de revisión se pierden al recargar.</p><a routerLink="/wallet">Volver a mis entradas</a></div></ng-template>
+  </ng-container>
+</section>

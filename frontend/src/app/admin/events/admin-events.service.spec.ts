@@ -10,6 +10,16 @@ const draft = (): AdminEventDraft => ({ ...ADMIN_DEMO_EVENTS[0], ticketTypes: AD
 describe('AdminEventsService DEMO', () => {
   let service: AdminEventsService;
   beforeEach(() => { service = new AdminEventsService(); });
+  it('defaults to no list and preserves an explicit choice through edit, status and duplication',async()=>{
+    expect(service.save(draft()).listsEnabled).toBeFalse();
+    const event=service.save({...draft(),listsEnabled:true});
+    service.changeStatus(event.id,'cancelled');
+    expect((await firstValueFrom(service.events$)).find(e=>e.id===event.id)?.listsEnabled).toBeTrue();
+    const copy=service.duplicate(event.id);expect(copy.listsEnabled).toBeTrue();
+    expect(service.save({...event,listsEnabled:false},event.id).listsEnabled).toBeFalse();
+    expect((await firstValueFrom(service.events$)).find(e=>e.id===copy.id)?.listsEnabled).toBeTrue();
+    expect(()=>service.save({...draft(),listsEnabled:'true'} as unknown as AdminEventDraft)).toThrow();
+  });
   it('creates a local record with stable ID, trims names and isolates copies', async () => {
     const input = { ...draft(), name: '  Nueva noche  ' };
     const saved = service.save(input);

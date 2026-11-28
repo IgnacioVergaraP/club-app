@@ -1,4 +1,6 @@
 import { Ingredient, IngredientDraft, InventoryMovement, InventoryRecipe, InventorySummary, RecipeCapacity, RecipeDraft, StockRow, StockStatus, InventoryUnit } from './inventory.model';
+export const movementDelta=(kind:InventoryMovement['kind'],quantity:number)=>kind==='out'||kind==='loss'?-quantity:quantity;
+export const movementBalance=(before:number,kind:InventoryMovement['kind'],quantity:number)=>before+movementDelta(kind,quantity);
 export const INVENTORY_LIMIT=1_000_000;
 export const whole=(n:unknown,min=0):n is number=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=min&&n<=INVENTORY_LIMIT;
 export const normalize=(s:string)=>s.trim().replace(/\s+/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();

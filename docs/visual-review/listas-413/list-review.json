@@ -1,0 +1,658 @@
+{
+  "date": "2026-11-27",
+  "browser": "Chrome Headless real, isolated profile; local Angular development; no payment session created",
+  "matrix": [
+    {
+      "label": "admin-empty",
+      "width": 320
+    },
+    {
+      "label": "admin-empty",
+      "width": 390
+    },
+    {
+      "label": "admin-empty",
+      "width": 768
+    },
+    {
+      "label": "admin-empty",
+      "width": 1280
+    },
+    {
+      "label": "admin-list",
+      "width": 320
+    },
+    {
+      "label": "admin-list",
+      "width": 390
+    },
+    {
+      "label": "admin-list",
+      "width": 768
+    },
+    {
+      "label": "admin-list",
+      "width": 1280
+    },
+    {
+      "label": "admin-assignments",
+      "width": 320
+    },
+    {
+      "label": "admin-assignments",
+      "width": 390
+    },
+    {
+      "label": "admin-assignments",
+      "width": 768
+    },
+    {
+      "label": "admin-assignments",
+      "width": 1280
+    },
+    {
+      "label": "wizard-event",
+      "width": 320
+    },
+    {
+      "label": "wizard-event",
+      "width": 390
+    },
+    {
+      "label": "wizard-event",
+      "width": 768
+    },
+    {
+      "label": "wizard-event",
+      "width": 1280
+    },
+    {
+      "label": "wizard-configuration",
+      "width": 320
+    },
+    {
+      "label": "wizard-configuration",
+      "width": 390
+    },
+    {
+      "label": "wizard-configuration",
+      "width": 768
+    },
+    {
+      "label": "wizard-configuration",
+      "width": 1280
+    },
+    {
+      "label": "wizard-rrpp",
+      "width": 320
+    },
+    {
+      "label": "wizard-rrpp",
+      "width": 390
+    },
+    {
+      "label": "wizard-rrpp",
+      "width": 768
+    },
+    {
+      "label": "wizard-rrpp",
+      "width": 1280
+    },
+    {
+      "label": "wizard-review",
+      "width": 320
+    },
+    {
+      "label": "wizard-review",
+      "width": 390
+    },
+    {
+      "label": "wizard-review",
+      "width": 768
+    },
+    {
+      "label": "wizard-review",
+      "width": 1280
+    },
+    {
+      "label": "rrpp-home",
+      "width": 320
+    },
+    {
+      "label": "rrpp-home",
+      "width": 390
+    },
+    {
+      "label": "rrpp-home",
+      "width": 768
+    },
+    {
+      "label": "rrpp-home",
+      "width": 1280
+    },
+    {
+      "label": "rrpp-link",
+      "width": 320
+    },
+    {
+      "label": "rrpp-link",
+      "width": 390
+    },
+    {
+      "label": "rrpp-link",
+      "width": 768
+    },
+    {
+      "label": "rrpp-link",
+      "width": 1280
+    },
+    {
+      "label": "rrpp-guests-empty",
+      "width": 320
+    },
+    {
+      "label": "rrpp-guests-empty",
+      "width": 390
+    },
+    {
+      "label": "rrpp-guests-empty",
+      "width": 768
+    },
+    {
+      "label": "rrpp-guests-empty",
+      "width": 1280
+    },
+    {
+      "label": "rrpp-stats-empty",
+      "width": 320
+    },
+    {
+      "label": "rrpp-stats-empty",
+      "width": 390
+    },
+    {
+      "label": "rrpp-stats-empty",
+      "width": 768
+    },
+    {
+      "label": "rrpp-stats-empty",
+      "width": 1280
+    },
+    {
+      "label": "public-form",
+      "width": 320
+    },
+    {
+      "label": "public-form",
+      "width": 390
+    },
+    {
+      "label": "public-form",
+      "width": 768
+    },
+    {
+      "label": "public-form",
+      "width": 1280
+    },
+    {
+      "label": "public-validation",
+      "width": 320
+    },
+    {
+      "label": "public-validation",
+      "width": 390
+    },
+    {
+      "label": "public-validation",
+      "width": 768
+    },
+    {
+      "label": "public-validation",
+      "width": 1280
+    },
+    {
+      "label": "public-invalid-data",
+      "width": 320
+    },
+    {
+      "label": "public-invalid-data",
+      "width": 390
+    },
+    {
+      "label": "public-invalid-data",
+      "width": 768
+    },
+    {
+      "label": "public-invalid-data",
+      "width": 1280
+    },
+    {
+      "label": "public-invitation",
+      "width": 320
+    },
+    {
+      "label": "public-invitation",
+      "width": 390
+    },
+    {
+      "label": "public-invitation",
+      "width": 768
+    },
+    {
+      "label": "public-invitation",
+      "width": 1280
+    },
+    {
+      "label": "email-preview",
+      "width": 320
+    },
+    {
+      "label": "email-preview",
+      "width": 390
+    },
+    {
+      "label": "email-preview",
+      "width": 768
+    },
+    {
+      "label": "email-preview",
+      "width": 1280
+    },
+    {
+      "label": "wallet-invitation",
+      "width": 320
+    },
+    {
+      "label": "wallet-invitation",
+      "width": 390
+    },
+    {
+      "label": "wallet-invitation",
+      "width": 768
+    },
+    {
+      "label": "wallet-invitation",
+      "width": 1280
+    },
+    {
+      "label": "door-scanner",
+      "width": 320
+    },
+    {
+      "label": "door-scanner",
+      "width": 390
+    },
+    {
+      "label": "door-scanner",
+      "width": 768
+    },
+    {
+      "label": "door-scanner",
+      "width": 1280
+    },
+    {
+      "label": "door-wrong-event",
+      "width": 320
+    },
+    {
+      "label": "door-wrong-event",
+      "width": 390
+    },
+    {
+      "label": "door-wrong-event",
+      "width": 768
+    },
+    {
+      "label": "door-wrong-event",
+      "width": 1280
+    },
+    {
+      "label": "door-valid",
+      "width": 320
+    },
+    {
+      "label": "door-valid",
+      "width": 390
+    },
+    {
+      "label": "door-valid",
+      "width": 768
+    },
+    {
+      "label": "door-valid",
+      "width": 1280
+    },
+    {
+      "label": "door-entered",
+      "width": 320
+    },
+    {
+      "label": "door-entered",
+      "width": 390
+    },
+    {
+      "label": "door-entered",
+      "width": 768
+    },
+    {
+      "label": "door-entered",
+      "width": 1280
+    },
+    {
+      "label": "door-used",
+      "width": 320
+    },
+    {
+      "label": "door-used",
+      "width": 390
+    },
+    {
+      "label": "door-used",
+      "width": 768
+    },
+    {
+      "label": "door-used",
+      "width": 1280
+    },
+    {
+      "label": "wallet-used",
+      "width": 320
+    },
+    {
+      "label": "wallet-used",
+      "width": 390
+    },
+    {
+      "label": "wallet-used",
+      "width": 768
+    },
+    {
+      "label": "wallet-used",
+      "width": 1280
+    },
+    {
+      "label": "rrpp-guests",
+      "width": 320
+    },
+    {
+      "label": "rrpp-guests",
+      "width": 390
+    },
+    {
+      "label": "rrpp-guests",
+      "width": 768
+    },
+    {
+      "label": "rrpp-guests",
+      "width": 1280
+    },
+    {
+      "label": "rrpp-stats",
+      "width": 320
+    },
+    {
+      "label": "rrpp-stats",
+      "width": 390
+    },
+    {
+      "label": "rrpp-stats",
+      "width": 768
+    },
+    {
+      "label": "rrpp-stats",
+      "width": 1280
+    },
+    {
+      "label": "admin-stats",
+      "width": 320
+    },
+    {
+      "label": "admin-stats",
+      "width": 390
+    },
+    {
+      "label": "admin-stats",
+      "width": 768
+    },
+    {
+      "label": "admin-stats",
+      "width": 1280
+    },
+    {
+      "label": "door-camera-read",
+      "width": 320
+    },
+    {
+      "label": "door-camera-read",
+      "width": 390
+    },
+    {
+      "label": "door-camera-read",
+      "width": 768
+    },
+    {
+      "label": "door-camera-read",
+      "width": 1280
+    },
+    {
+      "label": "door-expired",
+      "width": 320
+    },
+    {
+      "label": "door-expired",
+      "width": 390
+    },
+    {
+      "label": "door-expired",
+      "width": 768
+    },
+    {
+      "label": "door-expired",
+      "width": 1280
+    },
+    {
+      "label": "public-duplicate",
+      "width": 320
+    },
+    {
+      "label": "public-duplicate",
+      "width": 390
+    },
+    {
+      "label": "public-duplicate",
+      "width": 768
+    },
+    {
+      "label": "public-duplicate",
+      "width": 1280
+    },
+    {
+      "label": "public-disabled-rrpp",
+      "width": 320
+    },
+    {
+      "label": "public-disabled-rrpp",
+      "width": 390
+    },
+    {
+      "label": "public-disabled-rrpp",
+      "width": 768
+    },
+    {
+      "label": "public-disabled-rrpp",
+      "width": 1280
+    },
+    {
+      "label": "public-closed",
+      "width": 320
+    },
+    {
+      "label": "public-closed",
+      "width": 390
+    },
+    {
+      "label": "public-closed",
+      "width": 768
+    },
+    {
+      "label": "public-closed",
+      "width": 1280
+    },
+    {
+      "label": "public-invalid-link",
+      "width": 320
+    },
+    {
+      "label": "public-invalid-link",
+      "width": 390
+    },
+    {
+      "label": "public-invalid-link",
+      "width": 768
+    },
+    {
+      "label": "public-invalid-link",
+      "width": 1280
+    }
+  ],
+  "screenshots": [
+    "admin-empty-320.png",
+    "admin-empty-390.png",
+    "admin-empty-768.png",
+    "admin-empty-1280.png",
+    "admin-list-320.png",
+    "admin-list-390.png",
+    "admin-list-768.png",
+    "admin-list-1280.png",
+    "admin-assignments-320.png",
+    "admin-assignments-390.png",
+    "admin-assignments-768.png",
+    "admin-assignments-1280.png",
+    "wizard-event-320.png",
+    "wizard-event-390.png",
+    "wizard-event-768.png",
+    "wizard-event-1280.png",
+    "wizard-configuration-320.png",
+    "wizard-configuration-390.png",
+    "wizard-configuration-768.png",
+    "wizard-configuration-1280.png",
+    "wizard-rrpp-320.png",
+    "wizard-rrpp-390.png",
+    "wizard-rrpp-768.png",
+    "wizard-rrpp-1280.png",
+    "wizard-review-320.png",
+    "wizard-review-390.png",
+    "wizard-review-768.png",
+    "wizard-review-1280.png",
+    "rrpp-home-320.png",
+    "rrpp-home-390.png",
+    "rrpp-home-768.png",
+    "rrpp-home-1280.png",
+    "rrpp-link-320.png",
+    "rrpp-link-390.png",
+    "rrpp-link-768.png",
+    "rrpp-link-1280.png",
+    "rrpp-guests-empty-320.png",
+    "rrpp-guests-empty-390.png",
+    "rrpp-guests-empty-768.png",
+    "rrpp-guests-empty-1280.png",
+    "rrpp-stats-empty-320.png",
+    "rrpp-stats-empty-390.png",
+    "rrpp-stats-empty-768.png",
+    "rrpp-stats-empty-1280.png",
+    "public-form-320.png",
+    "public-form-390.png",
+    "public-form-768.png",
+    "public-form-1280.png",
+    "public-validation-320.png",
+    "public-validation-390.png",
+    "public-validation-768.png",
+    "public-validation-1280.png",
+    "public-invalid-data-320.png",
+    "public-invalid-data-390.png",
+    "public-invalid-data-768.png",
+    "public-invalid-data-1280.png",
+    "public-invitation-320.png",
+    "public-invitation-390.png",
+    "public-invitation-768.png",
+    "public-invitation-1280.png",
+    "email-preview-320.png",
+    "email-preview-390.png",
+    "email-preview-768.png",
+    "email-preview-1280.png",
+    "wallet-invitation-320.png",
+    "wallet-invitation-390.png",
+    "wallet-invitation-768.png",
+    "wallet-invitation-1280.png",
+    "door-scanner-320.png",
+    "door-scanner-390.png",
+    "door-scanner-768.png",
+    "door-scanner-1280.png",
+    "door-wrong-event-320.png",
+    "door-wrong-event-390.png",
+    "door-wrong-event-768.png",
+    "door-wrong-event-1280.png",
+    "door-valid-320.png",
+    "door-valid-390.png",
+    "door-valid-768.png",
+    "door-valid-1280.png",
+    "door-entered-320.png",
+    "door-entered-390.png",
+    "door-entered-768.png",
+    "door-entered-1280.png",
+    "door-used-320.png",
+    "door-used-390.png",
+    "door-used-768.png",
+    "door-used-1280.png",
+    "wallet-used-320.png",
+    "wallet-used-390.png",
+    "wallet-used-768.png",
+    "wallet-used-1280.png",
+    "rrpp-guests-320.png",
+    "rrpp-guests-390.png",
+    "rrpp-guests-768.png",
+    "rrpp-guests-1280.png",
+    "rrpp-stats-320.png",
+    "rrpp-stats-390.png",
+    "rrpp-stats-768.png",
+    "rrpp-stats-1280.png",
+    "admin-stats-320.png",
+    "admin-stats-390.png",
+    "admin-stats-768.png",
+    "admin-stats-1280.png",
+    "door-camera-read-320.png",
+    "door-camera-read-390.png",
+    "door-camera-read-768.png",
+    "door-camera-read-1280.png",
+    "door-expired-320.png",
+    "door-expired-390.png",
+    "door-expired-768.png",
+    "door-expired-1280.png",
+    "public-duplicate-320.png",
+    "public-duplicate-390.png",
+    "public-duplicate-768.png",
+    "public-duplicate-1280.png",
+    "public-disabled-rrpp-320.png",
+    "public-disabled-rrpp-390.png",
+    "public-disabled-rrpp-768.png",
+    "public-disabled-rrpp-1280.png",
+    "public-closed-320.png",
+    "public-closed-390.png",
+    "public-closed-768.png",
+    "public-closed-1280.png",
+    "public-invalid-link-320.png",
+    "public-invalid-link-390.png",
+    "public-invalid-link-768.png",
+    "public-invalid-link-1280.png"
+  ],
+  "keyboard": [],
+  "flows": {},
+  "errors": [],
+  "writes": [],
+  "httpErrors": [],
+  "checks": [
+    "Fresh document resets lists; public unknown code reveals no guest data"
+  ],
+  "paid": false,
+  "result": "PASS"
+}

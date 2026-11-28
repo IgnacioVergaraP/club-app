@@ -25,6 +25,7 @@ export class AdminEventFormComponent implements OnDestroy {
     endsAt:new FormControl('05:00',{nonNullable:true,validators:[Validators.required]}),
     endsOn:new FormControl('',{nonNullable:true,validators:[eventDateValidator]}),
     endsNextDay:new FormControl(true,{nonNullable:true}),
+    listsEnabled:new FormControl(false,{nonNullable:true}),
     image:new FormControl<string>(EVENT_IMAGES[0].value,{nonNullable:true,validators:[Validators.required]}),
     status:new FormControl<AdminEventDraft['status']>('draft',{nonNullable:true}),
     reviewedDate:new FormControl(false,{nonNullable:true}),
@@ -35,7 +36,7 @@ export class AdminEventFormComponent implements OnDestroy {
       this.imageRequest++;this.imageLoading=false;this.imageError='';
       this.id=params.get('id')||undefined;this.missing=false;this.error='';this.step=0;this.furthestStep=0;this.requiresDateReview=false;this.originalSchedule='';
       this.form.controls.ticketTypes.clear();
-      this.form.reset({name:'',description:'',date:'',startsAt:'23:00',endsAt:'05:00',endsOn:'',endsNextDay:true,image:EVENT_IMAGES[0].value,status:'draft',reviewedDate:false},{emitEvent:false});
+      this.form.reset({name:'',description:'',date:'',startsAt:'23:00',endsAt:'05:00',endsOn:'',endsNextDay:true,listsEnabled:false,image:EVENT_IMAGES[0].value,status:'draft',reviewedDate:false},{emitEvent:false});
       if(this.id)this.service.events$.pipe(take(1)).subscribe(events=>{
         const event=events.find(item=>item.id===this.id);if(!event){this.missing=true;return;}
         this.form.patchValue({...event,endsOn:eventEndDate(event)},{emitEvent:false});

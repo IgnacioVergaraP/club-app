@@ -1,6 +1,7 @@
+import { compactEventMoment } from './admin-event-presentation';
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { eventEndDate, eventInstant, eventScheduleSummary, formatEventDay } from './admin-event-dates';
+import { eventEndDate, eventInstant, nextEventDay } from './admin-event-dates';
 import { BehaviorSubject, combineLatest, map, startWith, timer } from 'rxjs';
 import { AdminEventsService } from './admin-events.service';
 import { AdminEvent, AdminEventStatus, EVENT_STATUSES } from './admin-event.model';
@@ -17,9 +18,13 @@ export class AdminEventsComponent {
       const end = eventInstant(eventEndDate(event), event.endsAt) ?? eventInstant(event.date, event.startsAt);
       return event.status === 'finished' || (end !== null && end <= now);
     };
-    return { total: all.length, period, events: all.filter(event => past(event) === (period === 'past'))
+    return { total: all.length, upcomingCount:all.filter(event=>!past(event)).length, pastCount:all.filter(past).length, period, events: all.filter(event => past(event) === (period === 'past'))
       .sort((a, b) => (a.date + a.startsAt).localeCompare(b.date + b.startsAt) * (period === 'past' ? -1 : 1)) };
   }));
+  readonly moment=compactEventMoment;
+  endDate=eventEndDate;
+  readonly nextDay=nextEventDay;
+  trackEvent(_:number,event:AdminEvent){return event.id;}
   selectPeriod(period: 'upcoming' | 'past'): void { this.period$.next(period); }
   periodKey(event: KeyboardEvent, period: 'upcoming' | 'past'): void {
     let next: 'upcoming' | 'past';
@@ -31,9 +36,6 @@ export class AdminEventsComponent {
   }
   constructor(private readonly service: AdminEventsService, private readonly router:Router) {}
   label(status: AdminEventStatus): string { return this.statuses.find(item => item.value === status)!.label; }
-  minPrice(event: AdminEvent): number | null { const prices=event.ticketTypes.filter(type=>!!type.name.trim()).map(type=>type.priceClp).filter((price):price is number=>price!==null&&Number.isSafeInteger(price)&&price>=0);return prices.length?Math.min(...prices):null; }
-  schedule(event:AdminEvent):string{return eventScheduleSummary(event.date,event.startsAt,eventEndDate(event),event.endsAt);}
-  day(date:string):string{return formatEventDay(date);}
   duplicate(event:AdminEvent):void{this.error='';try{const copy=this.service.duplicate(event.id);void this.router.navigate(['/admin/eventos',copy.id,'editar']);}catch(error){this.error=(error as Error).message;}}
   changeStatus(event: AdminEvent, target: Event): void {
     this.error = ''; this.message = '';

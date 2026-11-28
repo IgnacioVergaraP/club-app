@@ -35,6 +35,12 @@ describe('WalletComponent', () => {
     expect(page.querySelectorAll('.ticket-cover .demo-badge').length).toBe(3);
     expect(page.querySelectorAll('.wallet-tabs button').length).toBe(3);
   }));
+  it('enlaza QR y detalles a pantallas de la entrada, sin desplegables en las tarjetas', check(()=>{
+    const page=render(),card=page.querySelector('.ticket-card')!,links=card.querySelectorAll<HTMLAnchorElement>('.ticket-actions a');
+    expect(links[0].getAttribute('href')).toBe('/wallet/entradas/demo-ticket-001?vista=qr');
+    expect(links[1].getAttribute('href')).toBe('/wallet/entradas/demo-ticket-001?vista=detalles');
+    expect(card.querySelector('details')).toBeNull();expect(card.querySelector('app-demo-qr')).toBeNull();expect(data).toEqual(MOCK_WALLET);
+  }));
   it('cambia secciones y muestra cantidades, estados de consumo e historial', check(()=>{
     const page=render();tab('drinks');
     expect(page.querySelectorAll('.drink-card').length).toBe(3);
@@ -76,26 +82,17 @@ describe('WalletComponent', () => {
       expect(page.querySelector('[role="tabpanel"]')?.id).toBe(buttons[to].getAttribute('aria-controls')!);
     }
   }));
-  it('abre detalles nativos para todos los tipos sin cambiar sus estados', check(()=>{
-    const page=render();for(const section of ['tickets','drinks','history'] as const){tab(section);
+  it('conserva los detalles nativos de tragos e historial sin cambiar sus estados', check(()=>{
+    const page=render();for(const section of ['drinks','history'] as const){tab(section);
       const detail=page.querySelector<HTMLDetailsElement>(section==='drinks'?'.qr-details':'details')!;detail.querySelector('summary')!.click();expect(detail.open).toBeTrue();
-      expect(detail.textContent).toContain(section==='tickets'?'no representa':section==='drinks'?'No representa':'Registro ficticio');
+      expect(detail.textContent).toContain(section==='drinks'?'No representa':'Registro ficticio');
       detail.querySelector('summary')!.click();expect(detail.open).toBeFalse();
     }
     expect(data).toEqual(MOCK_WALLET);
   }));
-  it('muestra las muestras QR locales dentro de los detalles y sin botón de pausa', check(()=>{
+  it('conserva el QR de tragos dentro de sus detalles y sin botón de pausa', check(()=>{
     const page=render();
-    expect(page.querySelectorAll('app-demo-qr img').length).toBe(3);
-    expect(page.querySelector('app-demo-qr img')?.getAttribute('src')).toBe('assets/qr-demo/ticket-001.svg');
-    expect(page.querySelector('app-demo-qr')?.textContent).not.toContain('VOID:DEMO:ENT:001');
-    expect(page.querySelector('app-demo-qr')?.textContent).toContain('Preséntalo al personal');
-    expect(page.querySelector('app-demo-qr img')?.getAttribute('alt')).toContain('logo VOID');
-    const ticketDetails=page.querySelector('app-demo-qr')?.closest('details');
-    expect(ticketDetails).not.toBeNull();expect(ticketDetails?.open).toBeFalse();
-    ticketDetails?.querySelector('summary')?.click();expect(ticketDetails?.open).toBeTrue();
-    expect(page.querySelector('.motion-toggle')).toBeNull();
-    expect(page.querySelectorAll('app-demo-qr button').length).toBe(0);
+    expect(page.querySelector('app-demo-qr')).toBeNull();
     tab('drinks');
     expect(page.querySelectorAll('app-demo-qr img').length).toBe(1);
     expect(page.querySelector('app-demo-qr img')?.getAttribute('src')).toBe('assets/qr-demo/drink-001.svg');
@@ -106,12 +103,8 @@ describe('WalletComponent', () => {
     tab('history');expect(page.querySelector('app-demo-qr')).toBeNull();
     expect(data).toEqual(MOCK_WALLET);
   }));
-  it('superpone el mismo estado sobre el centro del QR de registros utilizados, canjeados y vencidos', check(()=>{
+  it('conserva estados y restricciones de QR en los consumos', check(()=>{
     const page=render();
-    const tickets=page.querySelectorAll('.ticket-card');
-    expect(tickets[0].querySelector('.qr-status')).toBeNull();
-    expect(tickets[1].querySelector('.qr-status.used')?.textContent).toBe('Utilizada');
-    expect(tickets[2].querySelector('.qr-status.expired')?.textContent).toBe('Vencida');
     tab('drinks');const drinks=page.querySelectorAll('.drink-card');
     expect(drinks[0].querySelector('.qr-status')).toBeNull();
     expect(drinks[1].querySelector('.show-qr')).toBeNull();
@@ -119,10 +112,5 @@ describe('WalletComponent', () => {
     expect(drinks[1].textContent).toContain('Canjeado');
     expect(data).toEqual(MOCK_WALLET);
   }));
-  it('no crea imágenes para referencias desconocidas', check(()=>{
-    data.tickets[0].reference='OTHER-ORDER-001';const page=render();
-    expect(page.querySelector('.ticket-card')?.querySelector('app-demo-qr img')).toBeNull();
-    data.tickets[0].reference='__proto__';fixture.componentInstance.retry();fixture.detectChanges();
-    expect(page.querySelector('.ticket-card')?.querySelector('app-demo-qr img')).toBeNull();
-  }));
+
 });

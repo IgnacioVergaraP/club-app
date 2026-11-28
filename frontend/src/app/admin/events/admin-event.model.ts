@@ -16,6 +16,8 @@ export interface AdminEventDraft {
   endsNextDay: boolean;
   /** Fecha local explícita; opcional para leer los mocks anteriores de 4.2. */
   endsOn?: string;
+  /** Los eventos anteriores se consideran sin lista. */
+  listsEnabled?: boolean;
   image: string;
   status: AdminEventStatus;
   ticketTypes: AdminTicketType[];

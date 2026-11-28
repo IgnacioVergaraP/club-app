@@ -1,3 +1,8 @@
+import { AdminInventoryDetailComponent } from './inventory/admin-inventory-detail.component';
+import { AdminEventActionsComponent } from './events/admin-event-actions.component';
+import { GuestAdminModule } from '../guest-lists/guest-admin.module';
+import { AdminListsComponent } from '../guest-lists/admin-lists.component';
+import { ListWizardComponent } from '../guest-lists/list-wizard.component';
 import { AdminPromotionCardComponent } from './promotions/admin-promotion-card.component';
 import { SharedPresentationModule } from '../shared/shared-presentation.module';
 import { PromotionWizardComponent, promotionWizardUnsavedGuard } from './promotions/promotion-wizard.component';
@@ -68,9 +73,11 @@ import { AdminDemoService } from './admin-demo.service';
 registerLocaleData(localeEsCl);
 
 @NgModule({
-  declarations: [AdminPromotionCardComponent, PromotionWizardComponent, PromotionWizardPreviewComponent, AdminPromotionsComponent, AdminPromotionFormComponent, PromotionPreviewComponent, AdminInventoryComponent, AdminInventoryFormComponent, AdminSettingsComponent, AdminSettingsTabsComponent, AdminSettingsPreviewComponent, AdminSettingsIdentityComponent, AdminSettingsIntegrationsComponent, AdminSettingsGeneralComponent, AdminSettingsCommercialComponent, AdminSettingsOperationComponent, AdminStaffComponent, AdminStaffFormComponent, AdminStaffListComponent, AdminStaffDetailComponent, AdminStaffSummaryComponent, AdminStaffRoleComponent, AdminStaffStatusComponent, AdminCommissionsComponent, AdminCommissionSettingsComponent, AdminCommissionSummaryComponent, AdminCommissionListComponent, AdminCommissionDetailComponent, AdminSalePanelComponent, AdminSalesListComponent, AdminSalesComponent, AdminSaleDetailComponent, AdminSaleStatusComponent, AdminSalesSummaryComponent, AdminDrinksComponent,AdminDrinkRowComponent,AdminDrinkFormComponent,AdminEventProgressComponent,AdminEventPreviewComponent, AdminEventTicketsComponent,AdminEventsComponent, AdminEventFormComponent, AdminEventDetailComponent, AdminOverviewComponent, AdminIconComponent, AdminLayoutComponent, AdminDashboardComponent, AdminPlaceholderComponent],
-  imports: [SharedPresentationModule,CommonModule, ReactiveFormsModule, RouterModule.forChild([{ path: '', component: AdminLayoutComponent, children: [
+  declarations: [AdminInventoryDetailComponent,AdminEventActionsComponent,AdminPromotionCardComponent, PromotionWizardComponent, PromotionWizardPreviewComponent, AdminPromotionsComponent, AdminPromotionFormComponent, PromotionPreviewComponent, AdminInventoryComponent, AdminInventoryFormComponent, AdminSettingsComponent, AdminSettingsTabsComponent, AdminSettingsPreviewComponent, AdminSettingsIdentityComponent, AdminSettingsIntegrationsComponent, AdminSettingsGeneralComponent, AdminSettingsCommercialComponent, AdminSettingsOperationComponent, AdminStaffComponent, AdminStaffFormComponent, AdminStaffListComponent, AdminStaffDetailComponent, AdminStaffSummaryComponent, AdminStaffRoleComponent, AdminStaffStatusComponent, AdminCommissionsComponent, AdminCommissionSettingsComponent, AdminCommissionSummaryComponent, AdminCommissionListComponent, AdminCommissionDetailComponent, AdminSalePanelComponent, AdminSalesListComponent, AdminSalesComponent, AdminSaleDetailComponent, AdminSaleStatusComponent, AdminSalesSummaryComponent, AdminDrinksComponent,AdminDrinkRowComponent,AdminDrinkFormComponent,AdminEventPreviewComponent, AdminEventTicketsComponent,AdminEventsComponent, AdminEventFormComponent, AdminEventDetailComponent, AdminOverviewComponent, AdminIconComponent, AdminLayoutComponent, AdminDashboardComponent, AdminPlaceholderComponent],
+  imports: [GuestAdminModule,SharedPresentationModule,CommonModule, ReactiveFormsModule, RouterModule.forChild([{ path: '', component: AdminLayoutComponent, children: [
     { path: '', component: AdminDashboardComponent, pathMatch: 'full' },
+    { path: 'listas',component:AdminListsComponent },
+    { path:'listas/nueva',component:ListWizardComponent },
     { path: 'eventos', component: AdminEventsComponent },
     { path: 'eventos/nuevo', component: AdminEventFormComponent, canDeactivate:[adminEventUnsavedGuard] },
     { path: 'eventos/:id/editar', component: AdminEventFormComponent, canDeactivate:[adminEventUnsavedGuard] },

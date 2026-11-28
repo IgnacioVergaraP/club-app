@@ -31,7 +31,7 @@ export function validateAdminEvent(value: AdminEventDraft): void {
   if (!value || !boundedText(value.name,EVENT_LIMITS.name) || !boundedText(value.description,EVENT_LIMITS.description,false)
     || !isEventImageReference(value.image) || !EVENT_STATUSES.some(state=>state.value===value.status)
     || !Array.isArray(value.ticketTypes) || value.ticketTypes.length>EVENT_LIMITS.ticketTypes
-    || ![value.date,value.startsAt,value.endsAt].every(item=>typeof item==='string') || (value.endsOn!==undefined&&typeof value.endsOn!=='string'))
+    || ![value.date,value.startsAt,value.endsAt].every(item=>typeof item==='string') || (value.endsOn!==undefined&&typeof value.endsOn!=='string') || (value.listsEnabled!==undefined&&typeof value.listsEnabled!=='boolean'))
     throw new Error('Revisa el nombre, la imagen y los campos del evento antes de guardar.');
   for (const type of value.ticketTypes) {
     if (!type || !boundedText(type.name,EVENT_LIMITS.ticketName,false) || !TICKET_STATUSES.some(state=>state.value===type.status)

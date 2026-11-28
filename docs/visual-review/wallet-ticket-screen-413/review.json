@@ -1,0 +1,185 @@
+{
+  "date": "2026-11-27",
+  "browser": "Chrome Headless real, isolated profile; local Angular development; no payment session created",
+  "matrix": [
+    {
+      "label": "entries-list",
+      "width": 320
+    },
+    {
+      "label": "entries-list",
+      "width": 390
+    },
+    {
+      "label": "entries-list",
+      "width": 768
+    },
+    {
+      "label": "entries-list",
+      "width": 1280
+    },
+    {
+      "label": "ticket-qr",
+      "width": 320
+    },
+    {
+      "label": "ticket-qr",
+      "width": 390
+    },
+    {
+      "label": "ticket-qr",
+      "width": 768
+    },
+    {
+      "label": "ticket-qr",
+      "width": 1280
+    },
+    {
+      "label": "ticket-details",
+      "width": 320
+    },
+    {
+      "label": "ticket-details",
+      "width": 390
+    },
+    {
+      "label": "ticket-details",
+      "width": 768
+    },
+    {
+      "label": "ticket-details",
+      "width": 1280
+    },
+    {
+      "label": "ticket-used",
+      "width": 320
+    },
+    {
+      "label": "ticket-used",
+      "width": 390
+    },
+    {
+      "label": "ticket-used",
+      "width": 768
+    },
+    {
+      "label": "ticket-used",
+      "width": 1280
+    },
+    {
+      "label": "ticket-expired",
+      "width": 320
+    },
+    {
+      "label": "ticket-expired",
+      "width": 390
+    },
+    {
+      "label": "ticket-expired",
+      "width": 768
+    },
+    {
+      "label": "ticket-expired",
+      "width": 1280
+    },
+    {
+      "label": "missing-ticket",
+      "width": 320
+    },
+    {
+      "label": "missing-ticket",
+      "width": 390
+    },
+    {
+      "label": "missing-ticket",
+      "width": 768
+    },
+    {
+      "label": "missing-ticket",
+      "width": 1280
+    },
+    {
+      "label": "invitation-qr",
+      "width": 320
+    },
+    {
+      "label": "invitation-qr",
+      "width": 390
+    },
+    {
+      "label": "invitation-qr",
+      "width": 768
+    },
+    {
+      "label": "invitation-qr",
+      "width": 1280
+    },
+    {
+      "label": "invitation-details",
+      "width": 320
+    },
+    {
+      "label": "invitation-details",
+      "width": 390
+    },
+    {
+      "label": "invitation-details",
+      "width": 768
+    },
+    {
+      "label": "invitation-details",
+      "width": 1280
+    }
+  ],
+  "screenshots": [
+    "entries-list-320.png",
+    "entries-list-390.png",
+    "entries-list-768.png",
+    "entries-list-1280.png",
+    "ticket-qr-320.png",
+    "ticket-qr-390.png",
+    "ticket-qr-768.png",
+    "ticket-qr-1280.png",
+    "ticket-details-320.png",
+    "ticket-details-390.png",
+    "ticket-details-768.png",
+    "ticket-details-1280.png",
+    "ticket-used-320.png",
+    "ticket-used-390.png",
+    "ticket-used-768.png",
+    "ticket-used-1280.png",
+    "ticket-expired-320.png",
+    "ticket-expired-390.png",
+    "ticket-expired-768.png",
+    "ticket-expired-1280.png",
+    "missing-ticket-320.png",
+    "missing-ticket-390.png",
+    "missing-ticket-768.png",
+    "missing-ticket-1280.png",
+    "invitation-qr-320.png",
+    "invitation-qr-390.png",
+    "invitation-qr-768.png",
+    "invitation-qr-1280.png",
+    "invitation-details-320.png",
+    "invitation-details-390.png",
+    "invitation-details-768.png",
+    "invitation-details-1280.png"
+  ],
+  "keyboard": [],
+  "flows": {},
+  "errors": [],
+  "writes": [],
+  "httpErrors": [],
+  "checks": [],
+  "paid": false,
+  "result": "PASS",
+  "validation": {
+    "angular": "568/568 PASS",
+    "build": "npm run build:deploy; exit 0",
+    "initialKB": 840.35,
+    "estimatedTransferKB": 177.64,
+    "generatedPwaNavigationAcceptsTicketRoute": true,
+    "physicalIPhoneTested": false,
+    "deployed": false
+  }
+}

@@ -1,0 +1,374 @@
+{
+  "date": "2026-11-28",
+  "browser": "Chrome Headless real, isolated profile; local Angular development; no payment session created",
+  "matrix": [
+    {
+      "label": "inventory-alcohols",
+      "width": 320
+    },
+    {
+      "label": "inventory-alcohols",
+      "width": 390
+    },
+    {
+      "label": "inventory-alcohols",
+      "width": 768
+    },
+    {
+      "label": "inventory-alcohols",
+      "width": 1280
+    },
+    {
+      "label": "inventory-beverages",
+      "width": 320
+    },
+    {
+      "label": "inventory-beverages",
+      "width": 390
+    },
+    {
+      "label": "inventory-beverages",
+      "width": 768
+    },
+    {
+      "label": "inventory-beverages",
+      "width": 1280
+    },
+    {
+      "label": "inventory-low",
+      "width": 320
+    },
+    {
+      "label": "inventory-low",
+      "width": 390
+    },
+    {
+      "label": "inventory-low",
+      "width": 768
+    },
+    {
+      "label": "inventory-low",
+      "width": 1280
+    },
+    {
+      "label": "inventory-search-empty",
+      "width": 320
+    },
+    {
+      "label": "inventory-search-empty",
+      "width": 390
+    },
+    {
+      "label": "inventory-search-empty",
+      "width": 768
+    },
+    {
+      "label": "inventory-search-empty",
+      "width": 1280
+    },
+    {
+      "label": "ingredient-detail",
+      "width": 320
+    },
+    {
+      "label": "ingredient-detail",
+      "width": 390
+    },
+    {
+      "label": "ingredient-detail",
+      "width": 768
+    },
+    {
+      "label": "ingredient-detail",
+      "width": 1280
+    },
+    {
+      "label": "ingredient-history",
+      "width": 320
+    },
+    {
+      "label": "ingredient-history",
+      "width": 390
+    },
+    {
+      "label": "ingredient-history",
+      "width": 768
+    },
+    {
+      "label": "ingredient-history",
+      "width": 1280
+    },
+    {
+      "label": "ingredient-edit",
+      "width": 320
+    },
+    {
+      "label": "ingredient-edit",
+      "width": 390
+    },
+    {
+      "label": "ingredient-edit",
+      "width": 768
+    },
+    {
+      "label": "ingredient-edit",
+      "width": 1280
+    },
+    {
+      "label": "movement-in",
+      "width": 320
+    },
+    {
+      "label": "movement-in",
+      "width": 390
+    },
+    {
+      "label": "movement-in",
+      "width": 768
+    },
+    {
+      "label": "movement-in",
+      "width": 1280
+    },
+    {
+      "label": "movement-out",
+      "width": 320
+    },
+    {
+      "label": "movement-out",
+      "width": 390
+    },
+    {
+      "label": "movement-out",
+      "width": 768
+    },
+    {
+      "label": "movement-out",
+      "width": 1280
+    },
+    {
+      "label": "movement-negative-blocked",
+      "width": 320
+    },
+    {
+      "label": "movement-negative-blocked",
+      "width": 390
+    },
+    {
+      "label": "movement-negative-blocked",
+      "width": 768
+    },
+    {
+      "label": "movement-negative-blocked",
+      "width": 1280
+    },
+    {
+      "label": "inventory-low-with-out",
+      "width": 320
+    },
+    {
+      "label": "inventory-low-with-out",
+      "width": 390
+    },
+    {
+      "label": "inventory-low-with-out",
+      "width": 768
+    },
+    {
+      "label": "inventory-low-with-out",
+      "width": 1280
+    },
+    {
+      "label": "ingredient-out-detail",
+      "width": 320
+    },
+    {
+      "label": "ingredient-out-detail",
+      "width": 390
+    },
+    {
+      "label": "ingredient-out-detail",
+      "width": 768
+    },
+    {
+      "label": "ingredient-out-detail",
+      "width": 1280
+    },
+    {
+      "label": "recipe-capacity-regression",
+      "width": 320
+    },
+    {
+      "label": "recipe-capacity-regression",
+      "width": 390
+    },
+    {
+      "label": "recipe-capacity-regression",
+      "width": 768
+    },
+    {
+      "label": "recipe-capacity-regression",
+      "width": 1280
+    },
+    {
+      "label": "movement-adjustment",
+      "width": 320
+    },
+    {
+      "label": "movement-adjustment",
+      "width": 390
+    },
+    {
+      "label": "movement-adjustment",
+      "width": 768
+    },
+    {
+      "label": "movement-adjustment",
+      "width": 1280
+    },
+    {
+      "label": "ingredient-create",
+      "width": 320
+    },
+    {
+      "label": "ingredient-create",
+      "width": 390
+    },
+    {
+      "label": "ingredient-create",
+      "width": 768
+    },
+    {
+      "label": "ingredient-create",
+      "width": 1280
+    },
+    {
+      "label": "ingredient-no-recipes",
+      "width": 320
+    },
+    {
+      "label": "ingredient-no-recipes",
+      "width": 390
+    },
+    {
+      "label": "ingredient-no-recipes",
+      "width": 768
+    },
+    {
+      "label": "ingredient-no-recipes",
+      "width": 1280
+    },
+    {
+      "label": "ingredient-missing",
+      "width": 320
+    },
+    {
+      "label": "ingredient-missing",
+      "width": 390
+    },
+    {
+      "label": "ingredient-missing",
+      "width": 768
+    },
+    {
+      "label": "ingredient-missing",
+      "width": 1280
+    }
+  ],
+  "screenshots": [
+    "inventory-alcohols-320.png",
+    "inventory-alcohols-390.png",
+    "full-inventory-alcohols-390.png",
+    "inventory-alcohols-768.png",
+    "inventory-alcohols-1280.png",
+    "full-inventory-alcohols-1280.png",
+    "inventory-beverages-320.png",
+    "inventory-beverages-390.png",
+    "inventory-beverages-768.png",
+    "inventory-beverages-1280.png",
+    "inventory-low-320.png",
+    "inventory-low-390.png",
+    "inventory-low-768.png",
+    "inventory-low-1280.png",
+    "inventory-search-empty-320.png",
+    "inventory-search-empty-390.png",
+    "inventory-search-empty-768.png",
+    "inventory-search-empty-1280.png",
+    "ingredient-detail-320.png",
+    "ingredient-detail-390.png",
+    "full-ingredient-detail-390.png",
+    "ingredient-detail-768.png",
+    "ingredient-detail-1280.png",
+    "full-ingredient-detail-1280.png",
+    "ingredient-history-320.png",
+    "ingredient-history-390.png",
+    "ingredient-history-768.png",
+    "ingredient-history-1280.png",
+    "ingredient-edit-320.png",
+    "ingredient-edit-390.png",
+    "full-ingredient-edit-390.png",
+    "ingredient-edit-768.png",
+    "ingredient-edit-1280.png",
+    "full-ingredient-edit-1280.png",
+    "movement-in-320.png",
+    "movement-in-390.png",
+    "full-movement-in-390.png",
+    "movement-in-768.png",
+    "movement-in-1280.png",
+    "full-movement-in-1280.png",
+    "movement-out-320.png",
+    "movement-out-390.png",
+    "movement-out-768.png",
+    "movement-out-1280.png",
+    "movement-negative-blocked-320.png",
+    "movement-negative-blocked-390.png",
+    "movement-negative-blocked-768.png",
+    "movement-negative-blocked-1280.png",
+    "inventory-low-with-out-320.png",
+    "inventory-low-with-out-390.png",
+    "inventory-low-with-out-768.png",
+    "inventory-low-with-out-1280.png",
+    "ingredient-out-detail-320.png",
+    "ingredient-out-detail-390.png",
+    "ingredient-out-detail-768.png",
+    "ingredient-out-detail-1280.png",
+    "recipe-capacity-regression-320.png",
+    "recipe-capacity-regression-390.png",
+    "recipe-capacity-regression-768.png",
+    "recipe-capacity-regression-1280.png",
+    "movement-adjustment-320.png",
+    "movement-adjustment-390.png",
+    "movement-adjustment-768.png",
+    "movement-adjustment-1280.png",
+    "ingredient-create-320.png",
+    "ingredient-create-390.png",
+    "ingredient-create-768.png",
+    "ingredient-create-1280.png",
+    "ingredient-no-recipes-320.png",
+    "ingredient-no-recipes-390.png",
+    "ingredient-no-recipes-768.png",
+    "ingredient-no-recipes-1280.png",
+    "ingredient-missing-320.png",
+    "ingredient-missing-390.png",
+    "ingredient-missing-768.png",
+    "ingredient-missing-1280.png"
+  ],
+  "keyboard": [],
+  "flows": {},
+  "errors": [],
+  "writes": [],
+  "httpErrors": [],
+  "checks": [],
+  "paid": false,
+  "result": "PASS",
+  "validation": {
+    "angularBefore": "578/578 PASS",
+    "angularAfter": "589/589 PASS",
+    "developmentBuild": "PASS; 2.24 MB initial",
+    "deploymentBuild": "PASS; 840.64 kB initial, estimated transfer 178.64 kB",
+    "adminLazyKB": 488.78,
+    "modelAndPersistenceUnchanged": true,
+    "deployed": false,
+    "physicalIPhoneTested": false
+  }
+}

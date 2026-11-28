@@ -1,16 +1,11 @@
-<section *ngIf="view$ | async as view" aria-labelledby="events-heading">
-  <header class="heading"><div><h1 id="events-heading">Eventos</h1><p>Gestión local de Club VOID</p></div><a class="primary admin-create-fab" routerLink="nuevo" aria-label="Nuevo evento" title="Nuevo evento"><span aria-hidden="true">+</span><span class="visually-hidden">Nuevo evento</span></a></header>
-  <div class="event-tabs" role="tablist" aria-label="Fechas de eventos">
-    <button id="events-tab-upcoming" type="button" role="tab" aria-controls="events-panel" [attr.aria-selected]="view.period==='upcoming'" [attr.tabindex]="view.period==='upcoming'?0:-1" (click)="selectPeriod('upcoming')" (keydown)="periodKey($event,'upcoming')">Próximos</button>
-    <button id="events-tab-past" type="button" role="tab" aria-controls="events-panel" [attr.aria-selected]="view.period==='past'" [attr.tabindex]="view.period==='past'?0:-1" (click)="selectPeriod('past')" (keydown)="periodKey($event,'past')">Pasados</button>
-  </div>
-  <section id="events-panel" role="tabpanel" tabindex="0" [attr.aria-labelledby]="'events-tab-'+view.period">
-  <p class="message" role="status">{{ message }}</p><p *ngIf="error" class="error" role="alert">{{ error }}</p>
-  <p class="count">{{ view.events.length }} de {{ view.total }} eventos</p>
-  <div class="event-list"><article class="event-card" *ngFor="let event of view.events">
-    <img [src]="event.image" alt="" width="144" height="104"><div class="event-info"><span class="badge" [attr.data-status]="event.status">{{ label(event.status) }}</span><h2>{{ event.name }}</h2><p *ngIf="event.requiresDateReview" class="error">Copia: actualiza y revisa la programación antes de publicar.</p><p>{{ day(event.date) }} · {{ schedule(event) }}</p><p class="description">{{ event.description }}</p><p>{{ event.ticketTypes.length }} tipos de entrada · <ng-container *ngIf="minPrice(event) !== null; else noPrice">Desde {{ minPrice(event) | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL' }}</ng-container><ng-template #noPrice>Sin precio definido</ng-template></p></div>
-    <div class="actions"><a [routerLink]="[event.id]" [attr.aria-label]="'Ver detalles de ' + event.name">Ver detalles</a><a [routerLink]="[event.id, 'editar']" [attr.aria-label]="'Editar ' + event.name">Editar</a><button type="button" (click)="duplicate(event)" [attr.aria-label]="'Duplicar evento ' + event.name">Duplicar evento</button><label>Cambiar estado de {{ event.name }}<select (change)="changeStatus(event, $event)"><option *ngFor="let state of statuses" [value]="state.value" [selected]="state.value === event.status">{{ state.label }}</option></select></label></div>
-  </article></div>
-  <div *ngIf="!view.events.length" class="empty" role="status"><h2>{{ view.period==='past' ? 'No hay eventos pasados' : 'No hay próximos eventos' }}</h2><p>{{ view.period==='past' ? 'Aquí encontrarás las noches que ya finalizaron.' : 'Crea una nueva noche para comenzar.' }}</p></div>
-  </section>
-</section>
+<section *ngIf="view$|async as view" aria-labelledby="events-heading" class="events-screen">
+<header class="heading"><div><h1 id="events-heading">Eventos</h1><p>Gestión de eventos del club.</p></div><a class="primary admin-create-fab" routerLink="nuevo" aria-label="Crear evento" title="Crear evento"><span aria-hidden="true">+</span></a></header>
+<div class="event-tabs" role="tablist" aria-label="Fechas de eventos"><button id="events-tab-upcoming" type="button" role="tab" aria-controls="events-panel" [attr.aria-selected]="view.period==='upcoming'" [attr.tabindex]="view.period==='upcoming'?0:-1" (click)="selectPeriod('upcoming')" (keydown)="periodKey($event,'upcoming')">Próximos ({{view.upcomingCount}})</button><button id="events-tab-past" type="button" role="tab" aria-controls="events-panel" [attr.aria-selected]="view.period==='past'" [attr.tabindex]="view.period==='past'?0:-1" (click)="selectPeriod('past')" (keydown)="periodKey($event,'past')">Pasados ({{view.pastCount}})</button></div>
+<section id="events-panel" role="tabpanel" tabindex="0" [attr.aria-labelledby]="'events-tab-'+view.period">
+<p *ngIf="message" class="message" role="status">{{message}}</p><p *ngIf="error" class="error" role="alert">{{error}}</p>
+<div class="event-list"><article class="event-card" *ngFor="let event of view.events;trackBy:trackEvent">
+<img [src]="event.image" alt="" width="120" height="120" loading="lazy"><div class="event-info"><h2><a class="event-open" [routerLink]="[event.id]" [attr.aria-label]="'Ver detalles de '+event.name">{{event.name}}</a></h2><p class="event-start"><app-admin-icon name="calendar"/><span>{{moment(event.date,event.startsAt)}}</span></p><p class="event-end" *ngIf="endDate(event)!==event.date" [attr.aria-label]="'Término: '+moment(endDate(event),event.endsAt)">→ <ng-container *ngIf="endDate(event)===nextDay(event.date);else fullEnd">{{event.endsAt||'Hora pendiente'}} (+1 día)</ng-container><ng-template #fullEnd>{{moment(endDate(event),event.endsAt,false)}}</ng-template></p><span class="badge" [attr.data-status]="event.status">{{label(event.status)}}</span></div>
+<app-admin-event-actions [event]="event" (duplicateEvent)="duplicate(event)" (statusChange)="changeStatus(event,$event)"/>
+</article></div>
+<div *ngIf="!view.events.length" class="empty" role="status"><h2>{{view.period==='past'?'No hay eventos pasados':'No hay próximos eventos'}}</h2><p>{{view.period==='past'?'Aquí encontrarás las noches que ya finalizaron.':'Crea una nueva noche para comenzar.'}}</p></div>
+</section></section>

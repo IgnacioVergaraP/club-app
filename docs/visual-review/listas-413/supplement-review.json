@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-27",
+  "browser": "Chrome Headless real, isolated profile; local Angular development; no payment session created",
+  "matrix": [
+    {
+      "label": "final-rrpp-sharing",
+      "width": 320
+    },
+    {
+      "label": "final-rrpp-sharing",
+      "width": 390
+    },
+    {
+      "label": "final-rrpp-sharing",
+      "width": 768
+    },
+    {
+      "label": "final-rrpp-sharing",
+      "width": 1280
+    },
+    {
+      "label": "final-event-statistics",
+      "width": 320
+    },
+    {
+      "label": "final-event-statistics",
+      "width": 390
+    },
+    {
+      "label": "final-event-statistics",
+      "width": 768
+    },
+    {
+      "label": "final-event-statistics",
+      "width": 1280
+    }
+  ],
+  "screenshots": [
+    "final-rrpp-sharing-320.png",
+    "final-rrpp-sharing-390.png",
+    "final-rrpp-sharing-768.png",
+    "final-rrpp-sharing-1280.png",
+    "final-event-statistics-320.png",
+    "final-event-statistics-390.png",
+    "final-event-statistics-768.png",
+    "final-event-statistics-1280.png"
+  ],
+  "keyboard": [],
+  "flows": {},
+  "errors": [],
+  "writes": [],
+  "httpErrors": [],
+  "checks": [
+    "Actual clipboard copy; native share API contract mocked without sending; keyboard Tab/Enter public signup; event aggregate from records"
+  ],
+  "paid": false,
+  "result": "PASS"
+}

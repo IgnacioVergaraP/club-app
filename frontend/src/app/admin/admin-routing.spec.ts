@@ -24,7 +24,7 @@ describe('Admin navigation', () => {
     const router = TestBed.inject(Router);
     await router.navigateByUrl('/admin'); fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelectorAll('nav a').length).toBe(9);
+    expect(root.querySelectorAll('nav a').length).toBe(10);
     expect(root.querySelector('h1')?.textContent).toContain('Club VOID');
     expect(root.textContent).toContain('Entorno de revisión');
     expect(root.querySelector('select')).toBeNull();
@@ -38,9 +38,9 @@ describe('Admin navigation', () => {
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
     for (const [route, title] of [['eventos','Eventos'],['tragos','Tragos'],['inventario','Inventario'],['promociones','Promociones'],['ventas','Ventas'],['comisiones','Comisiones'],['personal','Personal'],['configuracion','Configuración']]) {
       await router.navigateByUrl('/admin/'+route); fixture.detectChanges();
-      expect(root.textContent).toContain(route === 'eventos' ? 'Gestión local de Club VOID' : route === 'promociones' ? 'Promociones y avisos locales de Club VOID' : route === 'inventario' ? 'Existencias y recetas de Club VOID' : route === 'tragos' ? 'Gestiona la carta de bebidas de Club VOID' : route === 'ventas' ? 'Consulta los pedidos de Club VOID' : route === 'comisiones' ? 'Desglose de ventas' : route === 'personal' ? 'Gestiona el equipo de trabajo de Club VOID' : 'Configuración de Club VOID');
+      expect(root.textContent).toContain(route === 'eventos' ? 'Gestión de eventos del club.' : route === 'promociones' ? 'Promociones y avisos locales de Club VOID' : route === 'inventario' ? 'Existencias y recetas de Club VOID' : route === 'tragos' ? 'Gestiona la carta de bebidas de Club VOID' : route === 'ventas' ? 'Consulta los pedidos de Club VOID' : route === 'comisiones' ? 'Desglose de ventas' : route === 'personal' ? 'Gestiona el equipo de trabajo de Club VOID' : 'Configuración de Club VOID');
       expect(root.querySelector('h1')?.textContent).toBe(route==='comisiones'?'Comisiones e informes financieros':title);
-      if (route === 'eventos') for (const card of Array.from(root.querySelectorAll('.event-card'))) expect(card.querySelector<HTMLSelectElement>('.actions select')!.value).toBe(card.querySelector('.badge')!.getAttribute('data-status')!);
+      if (route === 'eventos') for (const card of Array.from(root.querySelectorAll('.event-card'))) expect(card.querySelector<HTMLSelectElement>('.event-menu select')!.value).toBe(card.querySelector('.badge')!.getAttribute('data-status')!);
       expect(root.textContent).toContain('Club VOID');
       expect(root.querySelectorAll('nav [aria-current="page"]').length).toBe(1);
     }

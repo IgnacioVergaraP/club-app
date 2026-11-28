@@ -9,7 +9,12 @@ export type WalletActivityType = 'ticket_added' | 'drink_added' | 'ticket_used' 
 export interface WalletTicket {
   id: string;
   event: WalletEvent;
-  ticketType: 'General' | 'VIP';
+  ticketType: 'General' | 'VIP' | 'Lista';
+  accessKind?:'purchased'|'guest-list';
+  invitationId?:string;
+  benefit?:string;
+  qrPayload?:string;
+  invitationState?:'available'|'used'|'expired'|'closed';
   status: WalletTicketStatus;
   reference: string;
   isDemo: true;

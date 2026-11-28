@@ -1,0 +1,199 @@
+CLUB VOID — CHECKPOINT 4.13
+Club VOID Listas · RR. PP., inscripción pública e invitaciones
+Fecha: 27-11-2026
+Base: frontend 4.12 con sus ajustes posteriores; suite inicial 527/527.
+
+1. OBJETIVO Y ESTADO
+Implementada exclusivamente la subetapa 4.13 como frontend de presentación y revisión local. Administración de listas, panel RR. PP., formulario público, invitación individual, correo de revisión, vinculación visual con Wallet y control desde Puerta.
+Resultado final: 558/558 pruebas Angular, builds desarrollo y despliegue local aprobados, recorridos reales Chrome y regresión Wallet/PIN offline. Pendiente revisión visual/técnica del Product Owner/arquitecto y dispositivos físicos.
+Sin Supabase, autenticación real, endpoints Flask, correos enviados, pagos de producción, descuentos automáticos ni reserva de entradas comerciales. Sin commit, push o despliegue. No se inicia otra subetapa.
+Límite central: datos y enlaces creados viven en una instancia de la SPA. Compartir la URL no sincroniza ni transporta el registro. En otra pestaña, otro teléfono o tras recargar, el enlace muestra Enlace no disponible. No se presenta como inscripción operativa entre dispositivos.
+
+2. ARQUITECTURA Y RUTAS
+Una sola aplicación Angular 17, NgModules/standalone:false. Se conserva Bootstrap/SCSS, RxJS, Reactive Forms, cinco pestañas del cliente, Flask/Fintoc y PWA existentes.
+- /admin/listas: administración dentro del layout actual.
+- /admin/listas/nueva: asistente de cuatro pasos.
+- /rrpp: experiencia propia, sin sidebar administrativa ni cinco pestañas del cliente.
+- /listas/:codigo: inscripción pública, fuera del layout del cliente, sin exigir cuenta o PWA.
+GuestListsService centraliza listas, asignaciones e invitaciones en memoria. Eventos y trabajadores proceden de AdminEventsService/AdminStaffService existentes. SessionService incorpora rrpp como perfil de navegación; no hay identidad paralela.
+Se reutiliza AdminEventProgressComponent moviendo su declaración/exportación a SharedPresentationModule. No se duplica el wizard de progreso. Se reutilizan Wallet y el escáner de Puerta, incluida la cámara/jsQR. GuestAdminModule, RrppModule y GuestPublicModule agrupan las presentaciones.
+
+3. ADMINISTRACIÓN DE LISTAS
+Listas se agrega al menú administrativo. Se mantienen sidebar, menú móvil, fondo oscuro y burbuja Nueva lista.
+Tarjetas compactas con evento, nombre, estado, cupos, inscritos, ingresos y disponibles. Detalles despliegan RR. PP., cupos por asignación y nombres de invitados; no muestran RUT completo.
+Permite modificar cupos por relacionador, desactivar/reactivar asignación, cerrar o cancelar lista y activar la programación de un borrador. No reduce cupos por debajo de inscritos ni permite superar el total de la lista con asignaciones.
+Estadísticas separadas del listado, agrupadas por evento/lista/RRPP, con totales de evento derivados de sus listas.
+La carga del ejemplo es explícita: Preparar ejemplo de revisión crea un evento sintético vigente y dos trabajadores RR. PP. con datos @void.example, además de una lista abierta. No altera los fixtures iniciales al entrar ni crea invitados automáticamente. Sin ejemplo, el listado muestra un vacío útil con acción de creación.
+
+4. ASISTENTE DE CREACIÓN
+Cuatro pasos, con Atrás/Continuar y confirmación:
+1) Evento: publicado y no finalizado; nombre, fecha e imagen existentes.
+2) Configuración: nombre, cupo entero, condiciones; fechas/horas de apertura, cierre de inscripción y límite de ingreso.
+3) RR. PP.: trabajadores activos con ese rol, uno o varios, y cupo individual.
+4) Revisión: evento, condiciones, horarios y asignaciones; confirmar programación local o guardar borrador.
+Los valores se conservan al ir hacia atrás. Errores controlados bloquean avance/guardado. No se guarda un registro parcial al confirmar con reglas inválidas.
+Estados: Borrador, Programada, Abierta, Cerrada y Cancelada. El estado temporal se deriva del reloj; no se inventa un scheduler de backend.
+Horarios con America/Santiago mediante los helpers existentes eventInstant/localFields. Las fechas/horas se convierten a instantes solo si existen y no son ambiguas; se admiten cruces de medianoche. Apertura < cierre <= ingreso <= fin del evento; ingreso no anterior al inicio del evento.
+
+5. RR. PP. Y ROLES
+Se amplían AdminStaffRole/UserRole y destinos/etiquetas con rrpp -> /rrpp. Personal conserva edición y activación/desactivación del trabajador. No se agregan usuarios autenticados ni permisos comerciales.
+Los perfiles RR. PP. aparecen en la selección local después de crearlos en Personal o preparar el ejemplo. La desactivación/alteración del rol invalida la disponibilidad de sus asignaciones; SessionService mantiene su comportamiento de actualizar/cerrar perfiles locales afectados.
+No se alteran destinos ni capacidades existentes de Administrador, Supervisor, Barra y Puerta. Las audiencias de avisos internos de Promociones se mantienen explícitamente sin rrpp: ampliar Personal no añade destinatarios a otra función de manera automática.
+
+6. PANEL RR. PP.
+Muestra el nombre del perfil seleccionado, listas/eventos asignados, estado, cupos, inscritos, ingresos y disponibles. Navegación propia: Mis listas, Invitados y Estadísticas.
+Compartir mi enlace es la acción principal y ocupa una fila completa; Ver invitados y Ver estadísticas quedan como acciones secundarias. Invitados y estadísticas se presentan por la asignación del perfil de revisión seleccionado.
+Es una selección de presentación y no autorización: rutas/perfiles abiertos para revisión no protegen datos reales. No se debe poblar con datos personales de producción.
+
+7. ENLACES PERSONALES
+Cada asignación tiene ID y publicCode UUID aleatorios separados del ID de lista y del QR de invitación. No se usan nombres, RUT o correos como códigos.
+Enlace construido como origen actual + /listas/:codigo. Contiene solo el código, no datos personales. Botones para copiar, usar navigator.share cuando está disponible y abrir la inscripción dentro de la SPA. Si la API no está disponible o se cancela, ofrece copia del enlace sin envíos automáticos.
+No hay integración con WhatsApp/Instagram ni mensajes salientes. La copia real de portapapeles fue comprobada; el contrato de navigator.share se probó con sustitución controlada sin abrir ni enviar a canales externos.
+En producción, resolver el código desde una API será imprescindible para abrirlo desde navegadores embebidos, Safari/Chrome o teléfonos distintos con los mismos datos.
+
+8. INSCRIPCIÓN PÚBLICA
+Página con logo, fotografía, evento/fecha, lista/RRPP, condiciones, estado, horarios y cupos de revisión. Formulario de nombre, apellido, RUT y correo con Reactive Forms, labels, errores y aria-invalid.
+No exige instalación, login ni perfil Cliente. Una inscripción válida genera una confirmación de revisión, no una confirmación comercial. El aviso pide datos sintéticos y aclara que no verifica identidad/edad ni envía correo.
+El visitante no recibe el listado de invitados ni la identidad/lista de un registro duplicado. Enlaces desconocidos muestran un estado controlado. Se corrigió la reutilización de la ruta pública: al cambiar :codigo, se actualizan inmediatamente los datos y se limpia el formulario/recibo anterior.
+
+9. VALIDACIÓN Y DUPLICADOS
+RUT: formato limitado, normalización a puntos/guion y K mayúscula, módulo 11. Un dígito incorrecto genera error; nunca se inventa o corrige el dígito. No se deriva edad del RUT ni se interpreta validez matemática como identidad.
+Nombre/apellido obligatorios, hasta 60 caracteres y letras con separadores permitidos. Correo obligatorio, formato y hasta 254 caracteres; se recorta y normaliza a minúsculas. Mensajes no incorporan RUT/correos suministrados a logs.
+Un RUT normalizado solo puede tener una invitación por evento dentro del estado local, aunque cambie de lista o RRPP. Los intentos duplicados no consumen otro cupo ni revelan quién o dónde lo registró. No se afirma unicidad global entre dispositivos.
+
+10. CUPOS Y DISPONIBILIDAD
+Cupos enteros positivos, no fracciones, negativos, ceros o valores fuera del límite. Se comprueban total de lista, asignación, estado del evento/lista, vigencia y actividad del RRPP antes de registrar.
+Los inscritos consumen un cupo cada uno. Los ingresos no generan nuevas inscripciones ni consumen otro cupo. No se liberan cupos por reintentos o lectura QR.
+Reglas para lista llena, inscripción aún no abierta/cerrada, evento cancelado, asignación inactiva y trabajador inactivo o sin rol rrpp. La reserva definitiva requiere transacción/clave única en backend.
+
+11. UNA INVITACIÓN Y UN QR
+ListInvitation contiene un único ID, asociación de evento/lista/asignación, invitado y QR opaco aleatorio, createdAt/enteredAt y vínculo local opcional. Cada alta tiene un QR nuevo, sin RUT, correo u otros datos personales en el payload.
+Invitación/email/Wallet reutilizan el mismo ID/payload; no se emite una entrada adicional para cada canal. El QR se genera localmente con corrección H, margen blanco y logo VOID pequeño central.
+Se añadió qrcode-generator 2.0.4, versión exacta y licencia MIT, sin dependencias transitivas ni actualizaciones de otros paquetes. Justificación: jsQR solo decodifica; el componente anterior solo tenía imágenes fijas y no podía codificar IDs individuales. No se usa un generador remoto/CDN. Licencia incluida en el aviso generado del build.
+El token local no es una firma ni un derecho comercial seguro. Producción necesita emisión/revocación y validación de servidor.
+
+12. VISTA PREVIA DE CORREO
+Desde el recibo se despliega un correo visual con logo, nombre del invitado, evento/fecha, condiciones, QR, referencia e instrucciones para Puerta. Usa el mismo QR y registro que el recibo y Wallet.
+Aviso explícito: correo no enviado. No hay proveedor de email, mailto, automatización de mensajería ni falsas métricas de entrega. Se prepara el contrato futuro EmailDelivery y un recibo verified:false/source:local-review/emailDelivery:preview-only.
+
+13. WALLET
+Entradas incorpora el contrato accessKind=guest-list, invitationId, benefit, qrPayload e invitationState. Se distingue Entrada comprada (demostración) de Invitación por lista.
+La vinculación se realiza con una acción explícita Simular vinculación a Wallet, que selecciona el perfil Cliente de revisión y asocia ese único registro. No se busca ni vincula por coincidencia de RUT o correo. No afirma cuenta o correo verificados.
+Solo el perfil Cliente vinculado en esa instancia ve la invitación. Al confirmar ingreso en Puerta se muestra utilizada en Wallet y se superpone el estado sobre el QR. No se cambian consumos, PIN, historial de pagos ni emisión de entradas comerciales.
+
+14. PUERTA
+Se amplía /staff/puerta, sin segundo escáner. Conserva cámara, detector nativo, fallback jsQR, entrada manual y confirmación explícita. Se añade selector de evento de control con identidad estable de opciones para no perder selección al actualizar datos.
+Distingue invitación por lista y entrada comprada de revisión. Para lista muestra evento, tipo, referencia, estado, condiciones y RRPP; no expone RUT/correo completos.
+Resultados: válida, utilizada, vencida, lista cerrada, evento incorrecto, código inválido e ingreso registrado. Rechazos en rojo. Inspeccionar/leer nunca registra ingreso: requiere botón de confirmación. Dos confirmaciones o dos canales del mismo registro solo producen un ingreso local.
+Invitaciones usan el reloj real inyectable de Listas; las entradas antiguas conservan su escenario histórico de Wallet. El evento se selecciona explícitamente; no se asume que el QR pertenece al evento de control.
+
+15. CIERRE, VENCIMIENTO Y ESTADO COMPARTIDO
+El cierre horario de inscripción impide nuevas altas, pero una invitación ya preparada puede ingresar hasta su límite de admisión. Un cierre administrativo explícito, cancelación, RRPP/asignación desactivados o evento no publicado bloquean su uso. Este criterio queda documentado para revisión del arquitecto.
+La misma instancia comparte enteredAt entre invitación, Wallet, estadísticas y Puerta. No se sincroniza con correo real, otro teléfono, otra pestaña ni otro proceso. No se implementan canjes/ingresos comerciales ni protección global contra pantallazos.
+
+16. ESTADÍSTICAS
+Derivadas exclusivamente de listas/asignaciones/invitaciones y enteredAt:
+- Cupos asignados, inscritos, ingresos, pendientes, disponibles y asistencia.
+- Asistencia = ingresados / inscritos × 100; cero si no hay inscritos.
+- Administración: agrupación y total por evento, lista y RRPP.
+- RRPP: datos correspondientes a sus asignaciones de revisión.
+Inscribirse no incrementa ingresos. Leer el QR no incrementa ingresos. Solo confirmar en Puerta cambia el contador. Los informes se etiquetan como locales, no comerciales verificados.
+
+17. MODELOS Y SERVICIOS
+Nuevos contratos: GuestListDraft, GuestList, ListAssignment, GuestDraft, ListInvitation, PublicListInfo, InvitationPresentation, InvitationValidation, ListMetrics e InvitationReceipt.
+GuestListsService centraliza validación, estados, asignación, cupos, emisión local, proyecciones públicas, vínculo de revisión y admisión. Sus proyecciones internas copian los registros para evitar mutaciones accidentales desde presentación.
+Reutilizados/ampliados: AdminEventsService, AdminStaffService, SessionService/roles, WalletService/WalletTicket, StaffTicketsScanService/ScanResult y SharedPresentationModule. Barra, PIN, cámara y servicios Fintoc conservan sus implementaciones.
+Contratos de servidor: docs/CONTRATOS_LISTAS_4_13.txt. No se implementaron los endpoints propuestos.
+
+18. ARCHIVOS
+18 archivos fuente nuevos en frontend/src/app/guest-lists/: modelos, reglas, servicio, QR, cuatro presentaciones, tres módulos, estilos y pruebas.
+20 archivos fuente existentes modificados para rutas, menú, rol, reutilización del progreso, Wallet, Puerta y adecuación de pruebas. Además package.json/package-lock.json agregan únicamente qrcode-generator.
+Inventario exacto: docs/ARCHIVOS_4_13_LISTAS.txt y docs/visual-review/listas-413/scope-verification.json. Cero eliminaciones. Se verificaron sin diferencias 42 archivos protegidos de backend, pagos, PIN/almacenamiento y cámara existentes.
+No se modificaron ngsw-config.json, configuración Vercel, credenciales ni el checkpoint 4.12. La comparación se realiza contra la captura al iniciar 4.13.
+
+19. PRUEBAS AUTOMATIZADAS
+Antes: npm test -- --watch=false --browsers=ChromeHeadless -> 527/527.
+Después: mismo comando -> 558/558, 31 pruebas nuevas. No se eliminaron pruebas anteriores.
+Cobertura añadida: creación/lista/evento/RRPP, enlaces aleatorios y metadatos públicos seguros, módulo 11/K/errores, nombres/correo, registro, duplicados entre listas, reintentos, cupos de lista/RRPP, asignación/trabajador inactivos, evento cancelado, borrador/programada/cerrada/cancelada, fecha límite y medianoche, identidad QR única, Wallet explícita, ausencia de vínculo por coincidencia, Puerta y evento incorrecto, confirmación/doble ingreso, expiración, métricas/porcentaje y total por evento, proyecciones copiadas, ausencia de persistencia/HTTP y regresión de Barra.
+Pruebas de presentación: apertura/formulario público, errores, cambio de ruta pública, mismo QR en correo/recibo, controles del wizard y conservación de valores. Generación y decodificación real del QR con jsQR, incluyendo una marca central representativa del logo.
+Continúan pasando las pruebas previas de PIN, cámara, eventos, promociones, inventario, roles, carrito, checkout y Fintoc con sus proveedores controlados. No equivalen a pagos reales o dispositivos físicos.
+
+20. BUILDS
+- npm run build -- --configuration development: aprobado; inicial aproximado 2,22 MB.
+- API_URL=https://club-app-cbp5.vercel.app/api npm run build:deploy: aprobado localmente; inicial 825,13 kB, transferencia estimada 175,30 kB.
+- Chunks: admin 461,12 kB; inscripción pública 13,19 kB; RRPP 12,00 kB; fallback jsQR 128,20 kB. No representa una publicación nueva de Vercel.
+Advertencias: inicial sobre 500 kB, SCSS de varios componentes sobre 2 kB (lists.shared 3,09 kB), jsQR CommonJS y dos selectores Bootstrap omitidos. Ninguna bloquea el build; no se elevan presupuestos. El formulario de eventos previo sigue cerca de 4 kB.
+
+21. NAVEGADOR, EVIDENCIA Y REGRESIONES
+Chrome Headless 158 real, perfiles temporales aislados, Angular local; datos sintéticos y cámara sintética para la lectura de la nueva invitación.
+- Recorrido principal: 128 combinaciones/capturas a 320, 390, 768 y 1280 px. Administración/listado/vacío/wizard cuatro pasos/asignaciones/estadísticas; RRPP/inicio/enlace/invitados/estadísticas; público/formulario/errores/confirmación/QR/correo/duplicado/inactivo/cerrado/enlace inválido; Wallet antes/después; Puerta/escáner/evento incorrecto/válida/ingreso/usada/vencida y cámara con el QR generado.
+- Suplemento final: ocho combinaciones/capturas; Compartir destacado, copia real al portapapeles, contrato nativo de compartir controlado sin envío, inscripción con Tab/Enter y estadísticas agregadas por evento.
+- PWA/PIN: doce combinaciones y seis capturas; precache final, cierre de todas las pestañas, arranque nuevo de Wallet con servidor detenido y red offline, PIN offline y estado pendiente conservado al reconectar/recargar.
+Total: 148 combinaciones entre recorridos complementarios, 142 PNG únicos. Sin scroll horizontal, excepciones, errores de consola inesperados, recursos HTTP >=400 inesperados ni escrituras HTTP durante los recorridos aprobados.
+Se comprobó el mismo QR en recibo/correo, ningún ingreso por simple lectura, actualización de Wallet tras confirmación, rechazo de doble ingreso y desaparición de registros de listas al cargar un documento nuevo.
+Manifest final: 39 hashes verificados, cero diferencias, cero dataGroups. Las rutas nuevas de Listas/RRPP no se incorporan al fallback offline y no se cachean datos personales mediante API.
+Evidencia en docs/visual-review/listas-413/: list-review.json, supplement-review.json, pwa-regression.json, pwa-build-verification.json, scope-verification.json, scripts .cjs, logs antes/después/builds y capturas PNG.
+No se completó un pago Fintoc ni se emitieron entradas comerciales durante las pruebas. No se repitió suite Flask porque no se modificó backend; sí se comprobó su conservación por hashes.
+
+22. SEGURIDAD, PROBLEMAS CORREGIDOS Y LÍMITES
+Corregidos durante la ejecución: código público anterior retenido al reutilizar componente, selección de evento de Puerta que podía mostrar otra opción al actualizar datos, ancho de acciones RRPP en móvil y incorporación involuntaria del nuevo rol a audiencias ajenas a Listas.
+No hay autoridad real de identidad/permisos, reserva atómica, firma QR, revocación global, envío, verificación de correo, vinculación comprobada o auditoría persistente. Reloj, datos y estadísticas se pueden modificar en el navegador; no son garantías de seguridad.
+El código de enlace no da acceso al padrón mediante la página pública, pero la aplicación local contiene sus registros de revisión y no es un lugar para datos personales reales. Requiere backend autenticado para proteger las vistas privadas de administración/RRPP.
+RUT solo en memoria del servicio/formulario, no en QR/URL/logs/storage. No se añaden localStorage, sessionStorage, cookies o IndexedDB para invitados. El almacenamiento anterior de recibos PIN se conserva separado y sin RUT.
+No se certifican Safari/iOS, Android físico, navegadores embebidos de WhatsApp/Instagram, enfoque/luz de cámara o auditoría completa de accesibilidad. La prueba de vídeo sintético en Chrome no equivale a cámara física.
+El correo es vista previa, y los enlaces personalizados solo resuelven el estado de la SPA actual. No existe recuperación tras recarga ni datos compartidos al abrirlos desde otra app/dispositivo. El flujo visual no debe presentarse como listas utilizables en un evento real.
+
+23. SIGUIENTE DECISIÓN Y CIERRE
+El arquitecto debe revisar la experiencia y los contratos antes de autorizar otra fase. Recomendaciones: validar físicamente navegadores/dispositivos; decidir política de inscripción/cierre/ingreso; aprobar identidad y permisos, privacidad/retención y vinculación de cuenta; diseñar unicidad/cupos/ingreso transaccionales, emisión/revocación QR, auditoría y entrega de correo con reintentos en backend.
+Estas son dependencias futuras documentadas, no implementadas en 4.13. Se entrega Club VOID Listas como frontend DEMO integrado y se detiene el trabajo. Sin Supabase, producción, nueva subetapa, commit, push ni despliegue automático.
+
+
+24. CORRECCIÓN SOLICITADA POR EL PRODUCT OWNER — 27-11-2026
+Eventos con/sin lista y denominación Embajadores.
+- Crear y editar evento: selector «Lista de invitados», opciones «Sin lista» / «Con lista» en el paso 1. Valor inicial Sin lista; los eventos anteriores sin propiedad explícita también se consideran Sin lista. La elección aparece en revisión y detalle y se conserva al guardar, editar, duplicar y cambiar el estado del evento.
+- Con lista habilita la selección del evento desde el asistente de Listas, siempre que esté publicado y no haya finalizado. No crea listas, asignaciones ni invitaciones automáticamente. La creación del servicio también exige esta condición; no depende solo del filtro visual.
+- Cambiar un evento a Sin lista bloquea inscripciones e ingresos de sus invitaciones pendientes sin borrar listas, asignaciones o inscritos. Las invitaciones usadas conservan su estado. Volver a Con lista permite reutilizar registros sujetos a sus horarios y demás estados existentes. Sin lista no cambia la venta de entradas ordinarias.
+- Terminología visible actualizada a Embajador/Embajadores en Personal, selección de perfiles, asistente, administración, panel de listas, errores y detalle de Puerta. La ruta actual es /embajadores; /rrpp redirige allí por compatibilidad. Los identificadores internos rrpp y rrppName se conservan para evitar romper contratos y datos de revisión; no son etiquetas de interfaz.
+- Todo sigue siendo DEMO en memoria de la misma SPA. La elección no publica ni sincroniza datos entre pestañas, recargas o teléfonos. Sin cambios en Flask, Fintoc, credenciales, persistencia o dependencias durante esta corrección.
+
+25. VALIDACIÓN DE LA CORRECCIÓN
+- Suite completa Angular: 561/561 aprobadas (558 anteriores + 3 pruebas nuevas). Cobertura nueva: valor por defecto, guardado/edición/duplicación, rechazo de bandera no booleana, filtro de eventos y bloqueo/reapertura de creación, inscripción e ingreso sin perder invitados. Se ajustó la expectativa de ruta de Embajador.
+- npm run build: aprobado, configuración de producción predeterminada, inicial 825,38 kB, transferencia estimada 175,31 kB.
+- API_URL=https://club-app-cbp5.vercel.app/api npm run build:deploy: aprobado localmente, inicial 825,39 kB, transferencia estimada 175,32 kB. No despliega en Vercel. Persisten las advertencias conocidas de tamaño, jsQR CommonJS y selectores Bootstrap; sin elevar presupuestos.
+- Chrome Headless real: 20 combinaciones de pantalla/ancho y 20 capturas a 320, 390, 768 y 1280 px. Guardado con lista, carga para edición, cambio a sin lista, exclusión de eventos no habilitados, inclusión del ejemplo con lista y acceso/redirección a Embajadores. Sin scroll horizontal, errores de consola, HTTP >=400 ni escrituras HTTP durante ese recorrido. Revisión visual de capturas móvil/escritorio. No certifica Safari/iPhone físico.
+- Evidencia reproducible: docs/visual-review/listas-413-embajadores/review.cjs, review.json y capturas. Hubo un fallo inicial en el script de revisión por redeclaración de variable; corregido en el script y recorrido final completo PASS. No fue un defecto de la aplicación.
+- No se repitió la prueba PWA offline de la entrega original para esta corrección; se conserva como evidencia histórica, no se presenta como nueva validación offline.
+
+26. ARCHIVOS DE ESTA CORRECCIÓN Y CIERRE
+frontend/src/app/admin/events/: admin-event.model.ts, admin-event.validation.ts, admin-events.service.ts, admin-events.service.spec.ts, admin-event-form.component.ts/.html y admin-event-detail.component.html.
+frontend/src/app/guest-lists/: guest-lists.service.ts, guest-lists.spec.ts, list-wizard.component.ts/.html, admin-lists.component.ts/.html y rrpp.component.html.
+frontend/src/app/auth/session.model.ts, frontend/src/app/admin/staff/admin-staff.model.ts, frontend/src/app/app-routing.module.ts y frontend/src/app/staff/staff-scan-result.component.ts.
+Documentación: este checkpoint, CONTRATOS_LISTAS_4_13.txt, ARCHIVOS_4_13_LISTAS.txt y evidencia listas-413-embajadores.
+Trabajo detenido para revisión. Sin nueva subetapa, commit, push ni despliegue.
+
+
+27. AJUSTE VISUAL WALLET DE ENTRADAS — 27-11-2026
+Solicitud del Product Owner: adaptar la vista de entradas a la referencia «Billetera neón del Club VOID».
+- Mi Wallet sin punto decorativo, pestañas con iconos y selección morada sólida. Tarjetas oscuras para todos los estados, imagen panorámica reutilizando los assets existentes, nombre, tipo, fecha/hora y referencia en formato compacto. Disponible con contorno verde; utilizada y vencida conservan sus estados y colores diferenciados. Se eliminó el fondo claro de las tarjetas disponibles.
+- Acciones Ver QR y Detalles, independientes por entrada. El QR permanece dentro de un desplegable nativo, con logo y sobreimpresión de estado existentes. Detalles conserva condiciones, tipo, estado, fecha completa y referencia. Botones con nombre accesible, aria-controls, aria-expanded y foco visible; QR comprobado con teclado Enter.
+- Se conserva aviso de demostración y datos existentes; no se inventan compras ni se cambian estados para imitar la captura. Las invitaciones por lista conservan su distinción, beneficio y QR propio. No se modifica emisión, pago, canje, datos ni navegación principal.
+- Fecha abreviada chilena: se registra es-CL al cargar Wallet para permitir entrada directa sin haber visitado el módulo administrativo lazy. Se conserva la presentación horaria UTC−3 existente. No se cambia la lógica temporal de eventos/listas.
+- Archivos: frontend/src/app/pages/wallet/wallet.component.html, wallet.component.scss, wallet.component.ts y wallet.component.spec.ts; este checkpoint y docs/visual-review/wallet-reference-413/.
+- Suite completa final: 562/562 aprobadas. Prueba nueva de apertura/cierre independiente, asociación accesible de controles y preservación de datos. Build de despliegue local de producción aprobado, inicial 830,21 kB, transferencia estimada 176,85 kB. SCSS Wallet 3,92 kB: advertencia >2 kB pero dentro del error de 4 kB. Se redujeron reglas para respetar el presupuesto, sin ampliarlo; permanecen otras advertencias conocidas del proyecto.
+- Chrome Headless real: 32 combinaciones de estado/ancho, 32 capturas a 320/390/768/1280 px: entradas, QR, detalles, QR utilizado, Tragos e Historial, invitación por lista y su QR. Sin scroll horizontal, errores de consola/HTTP ni escrituras HTTP. Se revisaron las capturas móvil. Evidencia: review.cjs y review.json en la carpeta indicada.
+- Incidencias corregidas durante implementación: formato es-CL ausente al abrir Wallet directamente y exceso inicial de 61 bytes en presupuesto SCSS. Los resultados anteriores corresponden a la versión final corregida. No se certifica iPhone físico ni se repite la validación PWA offline en este ajuste.
+Sin dependencias nuevas, backend, Fintoc, commit, push o despliegue. Trabajo detenido para revisión.
+
+
+28. WALLET — QR Y DETALLES EN PANTALLAS PROPIAS — 27-11-2026
+Nueva indicación del Product Owner: sustituir la apertura hacia abajo por una pantalla con flecha de regreso. Esta sección reemplaza el comportamiento desplegable de las entradas descrito en la sección 27.
+- Las acciones Ver QR y Detalles navegan dentro de la misma SPA a /wallet/entradas/:id?vista=qr o vista=detalles. No se abre otra pestaña del navegador ni se recargan datos de revisión. Las tarjetas ya no contienen desplegables ni QR ocultos.
+- Ambas vistas muestran flecha accesible «Volver a mis entradas» con destino /wallet. Funciona además Atrás del navegador tras abrir una entrada desde el listado. Al ingresar se enfoca el título y se lleva la pantalla al inicio; se conserva la navegación principal del cliente.
+- QR mantiene imagen, logo y sobreimpresiones de utilizada/vencida. Detalles conserva tipo, estado, fecha/hora, referencia y condiciones. Hay enlaces entre ambas vistas. Se respetan las invitaciones por lista y sus mensajes de cierre; no se reemiten códigos ni se alteran estados al navegar.
+- La pantalla consume WalletService y sigue sus emisiones; identifica la entrada por ID. ID ausente/desconocido muestra Entrada no disponible, con regreso. Maneja carga, error y Reintentar. Un enlace no recupera invitaciones DEMO perdidas por recarga; se mantiene el límite de memoria de la SPA.
+- Se añadió /wallet/** al fallback de navegación PWA. Se verificó la regla correspondiente en el ngsw.json generado. No se añaden dataGroups ni persistencia y no se presenta esta inspección como prueba física de PWA/iPhone offline.
+- Nuevos archivos: frontend/src/app/pages/wallet/wallet-ticket.component.ts/.html/.scss/.spec.ts. Modificados: wallet.component.html/.scss/.spec.ts, app.module.ts, app-routing.module.ts y frontend/ngsw-config.json. Documentación: este checkpoint y docs/visual-review/wallet-ticket-screen-413/.
+- Suite Angular completa: 568/568 aprobadas. Se adaptaron pruebas del listado al contrato de navegación y se trasladó/amplió cobertura QR a la pantalla: disponible/utilizada/vencida, logo, referencias desconocidas, invitaciones cerradas, detalles, rutas de regreso, errores y reintento. No se suman como pruebas adicionales las comprobaciones reemplazadas del flujo anterior.
+- Build final de despliegue local aprobado: inicial 840,35 kB, transferencia estimada 177,64 kB. Estilo compartido Wallet 3,79 kB, debajo del error de 4 kB. Advertencias conocidas de tamaño/CommonJS/Bootstrap conservadas; presupuestos sin cambios.
+- Chrome Headless real: 32 combinaciones de pantalla/ancho, 32 capturas a 320/390/768/1280 px. Listado, QR, detalles, utilizada, vencida, ID inexistente e invitación por lista en ambas vistas. Pruebas de apertura QR con Enter, regreso con flecha, Atrás del navegador, enlace directo a QR sin visitar administración y conservación de las cuatro entradas al navegar con invitación local. Sin scroll horizontal, errores de consola/HTTP ni escrituras HTTP. Evidencia reproducible: review.cjs, review.json y capturas de la carpeta indicada.
+Sin cambios en Tragos, Flask, Fintoc, datos comerciales o dependencias. Sin commit, push, despliegue o siguiente subetapa. Se detiene para revisión.

@@ -1,0 +1,30 @@
+
+> frontend@0.0.0 build
+> ng build --configuration development
+
+- Building...
+
+Initial chunk files | Names                |  Raw size
+chunk-ZQ2VF76G.js   | -                    |   1.47 MB | 
+main.js             | main                 | 346.60 kB | 
+styles.css          | styles               | 266.82 kB | 
+polyfills.js        | polyfills            |  88.09 kB | 
+chunk-FYTYE6QR.js   | -                    |  39.85 kB | 
+chunk-3NTMIUR5.js   | -                    |  21.12 kB | 
+chunk-ASLTLD6L.js   | -                    |   3.11 kB | 
+
+                    | Initial total        |   2.22 MB
+
+Lazy chunk files    | Names                |  Raw size
+chunk-UNGJDYAF.js   | admin-module         | 856.80 kB | 
+chunk-AKZV27CE.js   | qr-software-detector | 317.35 kB | 
+chunk-FDRAY6V6.js   | staff-module         |  50.99 kB | 
+chunk-NKEGFW3Q.js   | guest-public-module  |  25.67 kB | 
+chunk-264EX2N6.js   | rrpp-module          |  24.84 kB | 
+chunk-CZEX4EXO.js   | auth-module          |  22.21 kB | 
+chunk-ENSZUEB3.js   | -                    | 612 bytes | 
+
+Output location: /Users/nacho/Desktop/club-app/frontend/dist/frontend
+
+Application bundle generation complete. [5.770 seconds]
+

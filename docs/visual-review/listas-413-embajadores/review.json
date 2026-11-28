@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-27",
+  "browser": "Chrome Headless real, isolated profile; local Angular development; no payment session created",
+  "matrix": [
+    {
+      "label": "event-without-list",
+      "width": 320
+    },
+    {
+      "label": "event-without-list",
+      "width": 390
+    },
+    {
+      "label": "event-without-list",
+      "width": 768
+    },
+    {
+      "label": "event-without-list",
+      "width": 1280
+    },
+    {
+      "label": "event-with-list",
+      "width": 320
+    },
+    {
+      "label": "event-with-list",
+      "width": 390
+    },
+    {
+      "label": "event-with-list",
+      "width": 768
+    },
+    {
+      "label": "event-with-list",
+      "width": 1280
+    },
+    {
+      "label": "no-eligible-events",
+      "width": 320
+    },
+    {
+      "label": "no-eligible-events",
+      "width": 390
+    },
+    {
+      "label": "no-eligible-events",
+      "width": 768
+    },
+    {
+      "label": "no-eligible-events",
+      "width": 1280
+    },
+    {
+      "label": "eligible-list-event",
+      "width": 320
+    },
+    {
+      "label": "eligible-list-event",
+      "width": 390
+    },
+    {
+      "label": "eligible-list-event",
+      "width": 768
+    },
+    {
+      "label": "eligible-list-event",
+      "width": 1280
+    },
+    {
+      "label": "embajadores-panel",
+      "width": 320
+    },
+    {
+      "label": "embajadores-panel",
+      "width": 390
+    },
+    {
+      "label": "embajadores-panel",
+      "width": 768
+    },
+    {
+      "label": "embajadores-panel",
+      "width": 1280
+    }
+  ],
+  "screenshots": [
+    "event-without-list-320.png",
+    "event-without-list-390.png",
+    "event-without-list-768.png",
+    "event-without-list-1280.png",
+    "event-with-list-320.png",
+    "event-with-list-390.png",
+    "event-with-list-768.png",
+    "event-with-list-1280.png",
+    "no-eligible-events-320.png",
+    "no-eligible-events-390.png",
+    "no-eligible-events-768.png",
+    "no-eligible-events-1280.png",
+    "eligible-list-event-320.png",
+    "eligible-list-event-390.png",
+    "eligible-list-event-768.png",
+    "eligible-list-event-1280.png",
+    "embajadores-panel-320.png",
+    "embajadores-panel-390.png",
+    "embajadores-panel-768.png",
+    "embajadores-panel-1280.png"
+  ],
+  "keyboard": [],
+  "flows": {},
+  "errors": [],
+  "writes": [],
+  "httpErrors": [],
+  "checks": [],
+  "paid": false,
+  "result": "PASS"
+}

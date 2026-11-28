@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-28",
+  "browser": "Chrome Headless real, isolated profile; local Angular development; no payment session created",
+  "matrix": [
+    {
+      "event": "admin-demo-event-001",
+      "width": 390
+    },
+    {
+      "event": "admin-demo-event-001",
+      "width": 1280
+    },
+    {
+      "event": "admin-demo-event-002",
+      "width": 390
+    }
+  ],
+  "screenshots": [
+    "full-admin-demo-event-001-390.png",
+    "full-admin-demo-event-001-1280.png",
+    "full-admin-demo-event-002-390.png"
+  ],
+  "keyboard": [],
+  "flows": {},
+  "errors": [],
+  "writes": [],
+  "httpErrors": [],
+  "checks": [],
+  "paid": false,
+  "result": "PASS"
+}

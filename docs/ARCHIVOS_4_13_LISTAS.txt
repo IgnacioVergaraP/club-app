@@ -1,0 +1,56 @@
+CLUB VOID LISTAS — INVENTARIO DE LA SUBETAPA 4.13
+27-11-2026
+
+CREADOS
+- frontend/src/app/guest-lists/admin-lists.component.html
+- frontend/src/app/guest-lists/admin-lists.component.ts
+- frontend/src/app/guest-lists/guest-admin.module.ts
+- frontend/src/app/guest-lists/guest-list.model.ts
+- frontend/src/app/guest-lists/guest-list.rules.ts
+- frontend/src/app/guest-lists/guest-lists.service.ts
+- frontend/src/app/guest-lists/guest-lists.spec.ts
+- frontend/src/app/guest-lists/guest-public.module.ts
+- frontend/src/app/guest-lists/invitation-qr.component.ts
+- frontend/src/app/guest-lists/list-wizard.component.html
+- frontend/src/app/guest-lists/list-wizard.component.ts
+- frontend/src/app/guest-lists/lists.shared.scss
+- frontend/src/app/guest-lists/public-list.component.html
+- frontend/src/app/guest-lists/public-list.component.ts
+- frontend/src/app/guest-lists/rrpp.component.html
+- frontend/src/app/guest-lists/rrpp.component.scss
+- frontend/src/app/guest-lists/rrpp.component.ts
+- frontend/src/app/guest-lists/rrpp.module.ts
+
+MODIFICADOS
+- frontend/src/app/admin/admin-layout.component.ts
+- frontend/src/app/admin/admin-routing.spec.ts
+- frontend/src/app/admin/admin.module.ts
+- frontend/src/app/admin/events/admin-event-form.component.spec.ts
+- frontend/src/app/admin/promotions/promotion.rules.ts
+- frontend/src/app/admin/staff/admin-staff.model.ts
+- frontend/src/app/app-routing.module.ts
+- frontend/src/app/auth/session.model.ts
+- frontend/src/app/models/wallet.model.ts
+- frontend/src/app/pages/wallet/wallet.component.html
+- frontend/src/app/services/wallet.service.ts
+- frontend/src/app/shared/shared-presentation.module.ts
+- frontend/src/app/staff/staff-scan-result.component.scss
+- frontend/src/app/staff/staff-scan-result.component.ts
+- frontend/src/app/staff/staff-scan.component.html
+- frontend/src/app/staff/staff-scan.component.scss
+- frontend/src/app/staff/staff-scan.component.ts
+- frontend/src/app/staff/staff-scan.model.ts
+- frontend/src/app/staff/staff-scan.rules.ts
+- frontend/src/app/staff/staff-scan.service.ts
+- frontend/package.json
+- frontend/package-lock.json
+
+DOCUMENTACIÓN/EVIDENCIA
+- docs/CHECKPOINT_4_13_LISTAS_RRPP.txt
+- docs/CONTRATOS_LISTAS_4_13.txt
+- docs/ARCHIVOS_4_13_LISTAS.txt
+- docs/visual-review/listas-413/ (scripts, JSON, logs y capturas)
+
+Sin archivos eliminados. Comparación contra captura al comenzar 4.13. No constituye diff histórico contra 4.12 original.
+
+Corrección 27-11-2026: ver secciones 24–26 del checkpoint para archivos y resultados de Con/Sin lista y Embajadores. Evidencia adicional en docs/visual-review/listas-413-embajadores/. Se conserva el inventario histórico anterior.

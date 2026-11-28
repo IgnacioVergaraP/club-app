@@ -18,6 +18,7 @@ import { NochesComponent } from './pages/noches/noches.component';
 import { EventDetailComponent } from './pages/event-detail/event-detail.component';
 import { TicketSummaryComponent } from './pages/ticket-summary/ticket-summary.component';
 import { TragosComponent } from './pages/tragos/tragos.component';
+import { WalletTicketComponent } from './pages/wallet/wallet-ticket.component';
 import { WalletComponent } from './pages/wallet/wallet.component';
 import { PerfilComponent } from './pages/perfil/perfil.component';
 import { DevHealthComponent } from './pages/dev-health/dev-health.component';
@@ -45,6 +46,7 @@ import { DemoQrComponent } from './components/demo-qr/demo-qr.component';
     TicketSummaryComponent,
     TragosComponent,
     WalletComponent,
+    WalletTicketComponent,
     WalletDrinkOrdersComponent,
     PerfilComponent,
     DevHealthComponent,

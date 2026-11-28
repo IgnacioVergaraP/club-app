@@ -16,6 +16,7 @@ export class StaffScanComponent {
  @ViewChild(QrCameraComponent) scanner?:QrCameraComponent;
  channel:ScanChannel='bar';result:ScanResult|null=null;private scanned='';private focusTimer:ReturnType<typeof setTimeout>|undefined;
  readonly form=new FormGroup({code:new FormControl('',{nonNullable:true,validators:[Validators.required,Validators.maxLength(80)]})});
+ trackControlEvent(_:number,event:{id:string}){return event.id;}
  get samples(){return staffRecords().filter(r=>r.channel===this.channel).map(r=>({code:r.code,label:r.status==='used'?'Ya utilizado':r.status==='expired'?'Vencido':r.reference==='DEMO-ENT-004'?'Otro evento':'Disponible'}));}
  get scenarioDate(){return new Intl.DateTimeFormat('es-CL',{timeZone:'America/Santiago',dateStyle:'medium',timeStyle:'short'}).format(this.clock());}
  constructor(){inject(ActivatedRoute).data.pipe(takeUntilDestroyed()).subscribe(data=>{this.scanner?.camera.stop();this.channel=data['channel'];this.result=null;this.scanned='';this.form.reset({code:''});});}

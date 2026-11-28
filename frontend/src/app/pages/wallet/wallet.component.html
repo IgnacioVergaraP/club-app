@@ -1,5 +1,13 @@
 <section class="wallet" aria-labelledby="wallet-title" *ngIf="view$ | async as view">
-  <header class="wallet-heading"><div><h1 id="wallet-title">Mi Wallet<span>.</span></h1><p>Entradas, consumos y tus noches en un solo lugar.</p></div></header>
+  <svg width="0" height="0" aria-hidden="true" class="wallet-symbols"><defs>
+    <symbol id="wallet-icon-ticket" viewBox="0 0 24 24"><path d="m4 9 11-6 5 9-11 6-2-3a3 3 0 0 0-3-6Z"/><path d="m12 5 5 9"/></symbol>
+    <symbol id="wallet-icon-drinks" viewBox="0 0 24 24"><path d="M3 3h18L12 13 3 3Zm9 10v8m-5 0h10M6 6h12"/></symbol>
+    <symbol id="wallet-icon-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="wallet-icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></symbol>
+    <symbol id="wallet-icon-qr" viewBox="0 0 24 24"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12-3v3h-3v6h3m3-9h3v3m-3 3h3v3h-3z"/></symbol>
+    <symbol id="wallet-icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+  </defs></svg>
+  <header class="wallet-heading"><div><h1 id="wallet-title">Mi Wallet</h1><p>Entradas, consumos y tus noches en un solo lugar.</p></div></header>
   
 
   <div class="wallet-tabs" role="tablist" aria-label="Secciones de Wallet">
@@ -7,7 +15,7 @@
       [id]="'wallet-tab-' + section.id" [attr.aria-selected]="view.section === section.id"
       [attr.aria-controls]="'wallet-panel-' + section.id" [attr.tabindex]="view.section === section.id ? 0 : -1"
       [class.active]="view.section === section.id" (click)="selectSection(section.id)"
-      (keydown)="onTabKeydown($event, section.id)">{{ section.label }}</button>
+      (keydown)="onTabKeydown($event, section.id)"><svg class="wallet-icon" aria-hidden="true"><use [attr.href]="'#wallet-icon-'+(section.id==='tickets'?'ticket':section.id)"></use></svg>{{ section.label }}</button>
   </div>
 
   <section class="wallet-panel" role="tabpanel" tabindex="0" [id]="'wallet-panel-' + view.section"
@@ -23,9 +31,12 @@
             <div class="ticket-cover"><img [src]="ticket.event.imageUrl || 'assets/events/void-orbit.svg'" alt="" width="640" height="180" loading="lazy"><span class="demo-badge">CLUB VOID</span></div>
             <div class="ticket-body">
               <div class="record-heading"><h2>{{ ticket.event.name }}</h2><span class="status" [ngClass]="ticket.status">{{ ticketLabels[ticket.status] }}</span></div>
-              <p class="ticket-type">Entrada {{ ticket.ticketType }}</p><time [attr.datetime]="ticket.event.startsAt">{{ ticket.event.startsAt | date:'dd MMM yyyy · HH:mm':'-0300' }} h · UTC−3</time>
-              <div class="visual-reference"><span>Referencia visual </span><strong>{{ticket.reference|referenceLabel}}</strong></div>
-              <details><summary>Ver detalles</summary><app-demo-qr *ngIf="ticket.isDemo" [reference]="ticket.reference" [status]="ticket.status" [statusLabel]="ticket.status === 'available' ? '' : ticketLabels[ticket.status]"></app-demo-qr><dl><div><dt>Tipo</dt><dd>{{ ticket.ticketType }}</dd></div><div><dt>Estado ilustrativo</dt><dd>{{ ticketLabels[ticket.status] }}</dd></div><div><dt>Referencia del evento</dt><dd>{{ticket.event.id|referenceLabel}}</dd></div></dl><p>Este ejemplo no representa una entrada emitida ni acredita un pago o ingreso.</p></details>
+              <p class="ticket-type">{{ticket.accessKind==='guest-list'?'Invitación por lista':'Entrada '+ticket.ticketType}}</p>
+              <div class="ticket-meta"><time [attr.datetime]="ticket.event.startsAt"><span><svg class="wallet-icon" aria-hidden="true"><use href="#wallet-icon-calendar"></use></svg>{{ ticket.event.startsAt | date:'EEE, dd MMM':'-0300':'es-CL' }}</span><span><svg class="wallet-icon" aria-hidden="true"><use href="#wallet-icon-history"></use></svg>{{ ticket.event.startsAt | date:'HH:mm':'-0300' }}</span></time><strong>{{ticket.reference|referenceLabel}}</strong></div>
+              <div class="ticket-actions">
+                <a class="ticket-qr-button" [routerLink]="['/wallet/entradas',ticket.id]" [queryParams]="{vista:'qr'}" [attr.aria-label]="'Ver QR de '+ticket.event.name"><svg class="wallet-icon" aria-hidden="true"><use href="#wallet-icon-qr"></use></svg>Ver QR</a>
+                <a [routerLink]="['/wallet/entradas',ticket.id]" [queryParams]="{vista:'detalles'}" [attr.aria-label]="'Detalles de '+ticket.event.name"><svg class="wallet-icon" aria-hidden="true"><use href="#wallet-icon-info"></use></svg>Detalles</a>
+              </div>
             </div>
           </article>
           <div *ngIf="!data.tickets.length" class="empty-state" role="status"><h2>Aún no hay entradas.</h2><p>Explora las noches para conocer la experiencia.</p><a routerLink="/noches">Explorar Noches ↗</a></div>

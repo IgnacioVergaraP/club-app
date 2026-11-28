@@ -1,0 +1,120 @@
+CLUB VOID — CHECKPOINT DE REDISEÑO UX/UI DE INVENTARIO
+Listado, movimiento, edición y detalle — umbrales individuales
+Fecha: 28-11-2026
+
+1. OBJETIVO, INSPECCIÓN Y ESTADO
+Implementada la corrección solicitada a partir de «Showcase del inventario Club VOID.png». Cuatro vistas responsive, sin barras ni porcentajes de stock y conservando el historial como fuente del saldo.
+Se inspeccionaron InventoryState/IngredientDraft, AdminInventoryService, reglas, datos iniciales, formularios, rutas, guardas de cambios sin guardar, recetas, capacidad e historial antes de editar.
+Línea base Angular: 578/578 aprobadas. Resultado después de la corrección: 589/589. Builds desarrollo/despliegue local aprobados. Pendiente revisión del Product Owner/arquitecto; trabajo detenido sin commit, push ni despliegue.
+El árbol ya contenía avances previos sin commit. Este checkpoint describe únicamente la corrección de Inventario y no atribuye a ella todo el diff del repositorio.
+
+2. MODELO Y LÓGICA DE UMBRALES
+Se conserva minimum como ÚNICA propiedad del umbral por ingrediente; no se creó otro mínimo, stock máximo, porcentaje u ocupación.
+stockStatus conserva exactamente:
+- stock = 0: out / Agotado.
+- stock > 0 y stock <= minimum: low / Stock bajo.
+- stock > minimum: available / Disponible.
+El umbral es entero no negativo y mantiene la validación técnica existente de 0 a 1.000.000. Este límite de validación no se utiliza como máximo visual de stock ni denominador de una barra.
+El stock sigue derivándose de stockFor y del historial inicial + ingresos/salidas/mermas/ajustes. Se mantienen glass/portion/unit: vasos, porciones y unidades; no hay litros, mililitros, botellas ni conversiones nuevas.
+Los modelos y las semillas de inventario no se modificaron. Las cifras de la referencia no sustituyeron existencias reales del servicio DEMO: al inicio se conservan 100/80/60/40 vasos y 50/35/45/30 unidades; dos ingredientes están en el umbral y ninguno agotado.
+En las fuentes inspeccionadas no había un componente de barra de stock que retirar; el rediseño permanece expresamente sin barras, progressbar, porcentajes o máximos artificiales. Se comprobó su ausencia en las vistas capturadas.
+
+3. LISTADO DE INVENTARIO
+- Tarjetas oscuras compactas con icono, nombre, categoría, disponibilidad para recetas, marca si existe, cantidad/unidad destacadas, umbral y badge de estado.
+- El nombre enlaza al detalle y amplía su área sobre la tarjeta; la acción rápida Movimiento es un enlace independiente. No hay controles anidados. Editar se conserva desde el detalle, evitando repetir tres botones grandes por fila.
+- Se mantienen búsqueda normalizada y pestañas Alcoholes, Bebidas y Bajo stock. Esta última incluye tanto low como out de ambas categorías.
+- Limpiar filtros aparece cuando existe un filtro activo. Se conserva el FAB circular morado + para crear ingredientes y se reserva espacio inferior para que la última tarjeta pueda quedar completamente por encima del botón al terminar el desplazamiento.
+- No se reincorporaron los contadores grandes eliminados previamente por el Product Owner. La referencia los muestra, pero el nuevo alcance los permite de manera opcional; se mantuvo la simplificación aprobada.
+- Escritorio: cuadrícula compacta de dos columnas; móvil: una columna, sin porcentajes ni gráficos de progreso.
+
+4. REGISTRAR MOVIMIENTO
+- Ingrediente seleccionado con stock actual y opción Cambiar ingrediente. El selector se muestra al necesitarlo, sin repetirlo permanentemente cuando se entra desde una tarjeta ya seleccionada.
+- Selector visible de cuatro tipos mediante botones segmentados: Ingreso, Salida, Merma y Ajuste. Ajuste ya existía y se conserva como diferencia con signo, distinta de cero; no representa el saldo final.
+- Cantidad editable con teclado numérico, botones − / + y límites existentes. En movimientos ordinarios no se baja de 1 mediante los botones; en Ajuste se puede pasar entre +1 y −1 sin dejar una diferencia cero. Los valores inválidos escritos directamente siguen siendo rechazados por los validadores y el servicio.
+- Motivos contextuales: Compra/Reposición, Consumo interno/Retiro manual, Rotura/Pérdida, Corrección de conteo/Regularización. Otro motivo permite texto libre.
+- Observación opcional. Se conserva el contrato del historial: el motivo y la observación se guardan en el campo reason existente, unidos por « · Nota: ». Se informa el total de caracteres y se mantiene el máximo de 240 del servicio. No hay truncamiento silencioso ni nuevo esquema persistente.
+- Vista previa reactiva con stock actual, diferencia y saldo nuevo. La operación aritmética existente se extrajo a movementDelta/movementBalance en inventory.rules.ts y la usan tanto la vista previa como la creación del movimiento en el servicio. No se mantiene una segunda fórmula de saldo en el componente.
+- La vista previa sigue las emisiones actuales del servicio mientras el formulario está abierto. Una cantidad inválida o un saldo fuera del rango permitido muestra «—» y explicación; no se presenta un saldo negativo como resultado utilizable.
+- Registrar sigue pasando por AdminInventoryService.recordMovement, que valida e incorpora un único movimiento con before/after, sequence, fecha, unidad, motivo e ID. Se conserva el rechazo atómico de sobregiro y valores no enteros.
+- Al volver desde una operación iniciada en Bajo stock se conserva esa pestaña, además de Alcoholes/Bebidas. El formulario y la guarda de cambios sin guardar siguen activos.
+
+5. EDITAR / CREAR INGREDIENTE
+- Nombre, marca opcional, categoría, unidad y disponibilidad para recetas, con controles compactos.
+- Nueva sección visual Control de stock: Umbral de alerta y ayuda dinámica «Alertar cuando queden N [unidad] o menos».
+- La ficha de edición no muestra un campo para cambiar el stock actual. El alta conserva Stock inicial y su movimiento inicial, incluso si es cero.
+- Categoría y unidad siguen bloqueadas después del alta según la restricción anterior del servicio. No se reinterpretan movimientos o recetas históricos.
+- Disponible para recetas usa un checkbox con semántica de switch. Cambia enabled; no elimina ni descuenta existencias. Las capacidades existentes reaccionan a ese estado.
+- Se mantienen las validaciones anteriores, el guardado, la confirmación al descartar cambios y beforeunload.
+
+6. DETALLE, RECETAS E HISTORIAL
+El parámetro de selección existente (?view=...&ingredient=ID) ahora presenta una pantalla de detalle completa, sustituyendo el panel inferior del listado. Se reutiliza esa navegación; no se añadió una nueva arquitectura de rutas.
+Detalle:
+- Volver al inventario, nombre, categoría/recetas y marca cuando existe.
+- Stock actual, umbral y estado derivados del servicio.
+- Acciones Movimiento y Editar ingrediente.
+- Uso en recetas filtrado por ingredientId y cantidad por preparación. No se inventan recetas o tragos; los enlaces abren el editor de receta existente, con nombre accesible Configurar receta. No se simula una ruta de detalle de receta que no existe.
+- Movimientos recientes: los últimos tres registros del ingrediente en orden de registro, con tipo, signo, unidad, motivo y fecha. Ver todo abre el historial existente filtrado por ingrediente. Limpiar filtros permite consultar el conjunto completo.
+- Estados vacíos cuando no hay recetas o movimientos; ID inexistente muestra un aviso y regreso al inventario.
+Se conservan las vistas completas de historial y recetas, su búsqueda/filtros, sus FAB de creación y la edición de recetas. No se eliminaron funciones por haber retirado sus pestañas principales en decisiones anteriores.
+recipeCapacity permanece intacta: enteros, floor, ingredientes limitantes, ingredientes deshabilitados y capacidad orientativa sin reservar/descontar stock. No se sincroniza con ventas, cliente o Fintoc.
+
+7. ARCHIVOS DE ESTA CORRECCIÓN
+Creados:
+- frontend/src/app/admin/inventory/admin-inventory-detail.component.ts
+- frontend/src/app/admin/inventory/admin-inventory-detail.component.html
+- frontend/src/app/admin/inventory/inventory-detail.scss
+- docs/CHECKPOINT_INVENTARIO_REDISENO_UX.txt
+- docs/visual-review/inventory-ux-redesign/ (scripts, JSON y capturas).
+Modificados:
+- frontend/src/app/admin/inventory/admin-inventory.component.ts/.html/.scss
+- frontend/src/app/admin/inventory/admin-inventory-form.component.ts/.html
+- frontend/src/app/admin/inventory/inventory-form.scss
+- frontend/src/app/admin/inventory/inventory.shared.scss
+- frontend/src/app/admin/inventory/inventory.rules.ts (extracción equivalente de delta/saldo).
+- frontend/src/app/admin/inventory/admin-inventory.service.ts (reutilización de esas funciones al construir el movimiento).
+- frontend/src/app/admin/inventory/inventory.spec.ts
+- frontend/src/app/admin/admin.module.ts (declaración del detalle).
+Sin cambios en inventory.model.ts, inventory.data.ts, rutas, guarda de inventario, backend, pagos o dependencias durante esta corrección.
+
+8. PRUEBAS AUTOMATIZADAS
+Antes de modificar: npm test -- --watch=false --browsers=ChromeHeadless → 578/578.
+Después: mismo comando → 589/589. Once pruebas nuevas sobre la cobertura previa.
+Cobertura nueva y conservada:
+- Umbral individual, igualdad exacta, cero y valores inválidos; otro ingrediente mantiene su mínimo independiente.
+- Reposición low → available; salida available → low; merma → out; segundo retiro bloqueado atómicamente.
+- Bajo stock incluye agotados y ambas categorías; búsqueda y vacíos.
+- Edición de umbral sin modificar movimientos o saldo; stock inicial ausente al editar y unidad/categoría protegidas.
+- Saldo previsto igual al registrado; botones y escritura directa; ajustes con signo no nulos; cantidades fraccionarias inválidas.
+- Fuente reactiva del stock durante una operación; saldo inválido no presentado como válido.
+- Motivo libre/contextual, observación conservada en auditoría y rechazo de exceso combinado sin movimiento.
+- Detalle con recetas/movimientos reales, estados vacíos e ID inexistente; historial filtrado y limpieza de filtros.
+- Deshabilitar para recetas cambia capacidad sin consumir stock; preservación de referencias, unidades, movimientos e historial.
+La suite completa también ejecuta las regresiones existentes del panel, Eventos, Listas/Embajadores, cliente, Wallet/QR/PIN, escáner y contratos de Fintoc. No equivale a pagos o canjes comerciales.
+
+9. BUILDS FINALES
+Desde frontend:
+- npm run build -- --configuration development: aprobado; inicial 2,24 MB; módulo administrativo lazy 910,88 kB.
+- API_URL=https://club-app-cbp5.vercel.app/api npm run build:deploy: aprobado localmente; inicial 840,64 kB, transferencia estimada 178,64 kB; módulo administrativo lazy 488,78 kB.
+Build:deploy compila la configuración, NO publica en Vercel.
+Advertencias conocidas: inicial sobre 500 kB, varios SCSS sobre aviso de 2 kB, jsQR CommonJS y dos selectores Bootstrap omitidos. Inventario: listado 2,24 kB, formulario 2,65 kB y compartido 2,22 kB, dentro del límite de error de 4 kB. No se aumentaron presupuestos ni hubo errores bloqueantes en el build final.
+git diff --check aprobado.
+
+10. EVIDENCIA VISUAL Y RESPONSIVIDAD
+Carpeta: docs/visual-review/inventory-ux-redesign/.
+- review.cjs / review.json: 68 combinaciones de estado/ancho, 68 capturas de viewport y 8 de página completa.
+- edge-review.cjs / edge-review.json: 12 combinaciones y 12 capturas adicionales.
+Total: 80 comprobaciones de pantalla/ancho y 88 capturas a 320/390/768/1280 px, en Chrome Headless real con perfil temporal.
+Incluyen Alcoholes, Bebidas, Bajo stock, búsqueda vacía, detalle, edición, movimiento de ingreso/salida/merma/ajuste, sobregiro bloqueado, agotado, historial, recetas/capacidad, alta, ingrediente sin recetas, ID inexistente, nombre/marca de 80 caracteres y cambio de ingrediente desde movimiento.
+Se comprobó ausencia de scroll horizontal y barras/progressbar. Al desplazar el listado hasta el final, la última tarjeta queda fuera del área del FAB. Los formularios tienen límites de ancho en escritorio; el detalle usa dos columnas cuando hay espacio y una en móvil.
+Recorrido real de SPA: editar mínimo 20 → 100 sin movimiento; registrar ingreso +10 (110, Disponible); salida −10 (100, Stock bajo); rechazar merma 101; merma −100 (0, Agotado); verificar tres ingredientes en Bajo stock, cinco movimientos del pisco y capacidad cero de Piscola; ajuste +1; crear ingrediente con saldo inicial cero. Todos son registros DEMO de la sesión de prueba.
+Motivo/observación verificados en el historial completo. Apertura de detalle mediante Enter, navegación por enlaces y controles con foco visible. Recetas, Eventos, Wallet y Tragos revisados como regresión de navegación.
+Cero errores de consola, HTTP >=400 o escrituras HTTP capturadas en ambos recorridos finales. Las pruebas no crearon pagos o sesiones Fintoc.
+Las capturas se compararon visualmente con la referencia: negro/morado sólido, tarjetas compactas, estados claros, umbral, operación segmentada y detalle con recetas/historial. Se conservan el header actual del panel, cuatro tipos de movimiento reales y datos propios, sin copiar cifras del mockup. Se omiten los contadores opcionales para respetar la decisión previa de simplificar el listado.
+
+11. LÍMITES Y CIERRE
+La persistencia anterior es memoria del servicio durante la navegación de la SPA; recargar reinicia los datos DEMO. No se añadió localStorage, IndexedDB, Supabase o sincronización entre dispositivos.
+La observación no tiene un campo separado en el modelo actual; se integra al motivo auditado existente con su límite de 240 caracteres. No se rediseñó ese contrato.
+No hay stock comercial, reserva, descuento automático por venta, automatización de compra, push, permisos reales o reconciliación. No se certifica operación real, Safari/iPhone físico o auditoría completa de accesibilidad.
+La ausencia de stock máximo de negocio no elimina los límites numéricos técnicos que ya aplicaba el servicio; no se usan como referencia visual.
+No se alteraron el cliente, Fintoc, backend, modelos de inventario, semillas, unidades o lógica de recetas. No se instalaron/actualizaron dependencias. No se desplegó automáticamente ni se realizaron commit/push.
+Entregado exclusivamente el rediseño UX/UI de Inventario. Pendiente revisión del Product Owner/arquitecto. Trabajo detenido.

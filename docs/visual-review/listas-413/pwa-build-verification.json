@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "manifestSha256": "b8920d3618ecb359375478b8d26e248c628d0ebb0adb92ea3d3b01779ee05c67",
+  "hashCount": 39,
+  "hashMismatches": [],
+  "dataGroups": 0,
+  "configChanged": false,
+  "guestDataPersisted": false,
+  "guestRoutesColdOfflineGuaranteed": false
+}

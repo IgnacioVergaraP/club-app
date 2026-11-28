@@ -8,6 +8,7 @@ export function knownDemoRecord(raw:unknown,records:DemoScanRecord[]):DemoScanRe
 }
 export function scanResult(outcome:ScanOutcome,channel:ScanChannel,record:DemoScanRecord|null=null):ScanResult {
  const bar=channel==='bar';const messages:Record<ScanOutcome,[string,string,string]>={
+  closed:['Lista cerrada','Esta invitación no permite ingresar. Revisa su estado y condiciones.','×'],
   unavailable:['Consulta de retiros pendiente','Espera a que se cargue el registro local o termine la operación y vuelve a leer el código.','◷'],
   ready:[bar?'Pedido disponible':'Entrada válida','Revisa los datos antes de confirmar.','✓'],
   success:[bar?'Pedido canjeado':'Ingreso registrado','Operación registrada en este dispositivo.','✓'],

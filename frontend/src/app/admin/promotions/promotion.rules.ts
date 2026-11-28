@@ -4,7 +4,7 @@ import { DRINK_LIMITS } from '../drinks/admin-drink.model';
 import { AudienceId, AudiencePlan, DemoNotice, NoticeDraft, NOTICE_KINDS, Promotion, PromotionDraft, PromotionStatus, PromotionSummary } from './promotion.model';
 export const PROMOTION_ZONE=EVENT_TIMEZONE;
 export const PROMOTION_AUDIENCE='clients-consented' as const;
-export const AUDIENCES:{value:AudienceId;label:string}[]=[{value:'clients',label:'Clientes'},{value:'clients-consented',label:'Clientes adultos con consentimiento (criterio futuro)'},...STAFF_ROLES.map(r=>({value:r.value,label:r.label}))];
+export const AUDIENCES:{value:AudienceId;label:string}[]=[{value:'clients',label:'Clientes'},{value:'clients-consented',label:'Clientes adultos con consentimiento (criterio futuro)'},...STAFF_ROLES.filter(r=>r.value!=='rrpp').map(r=>({value:r.value,label:r.label}))];
 export const isClient=(a:AudienceId)=>a==='clients'||a==='clients-consented';
 export const audiencePlan=(target:AudienceId):AudiencePlan=>({target,adultOnly:isClient(target),consentRequired:isClient(target),verified:false});
 export const audienceLabel=(a:AudienceId)=>AUDIENCES.find(v=>v.value===a)?.label||'Audiencia pendiente';

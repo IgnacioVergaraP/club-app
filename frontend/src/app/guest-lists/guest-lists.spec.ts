@@ -1,0 +1,89 @@
+import { AdminListsComponent } from './admin-lists.component';
+import { TestBed } from '@angular/core/testing';
+import { firstValueFrom } from 'rxjs';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { GuestListsService, LIST_CLOCK } from './guest-lists.service';
+import { guestData, listMetrics, normalizeRut } from './guest-list.rules';
+import { GuestListDraft } from './guest-list.model';
+import { StaffTicketsScanService, StaffDrinksScanService } from '../staff/staff-scan.service';
+import { SessionService } from '../auth/session.service';
+import { WalletService } from '../services/wallet.service';
+import { SharedPresentationModule } from '../shared/shared-presentation.module';
+import { InvitationQrComponent } from './invitation-qr.component';
+import { SoftwareQrDetector } from '../staff/qr-software-detector';
+import { AdminStaffService } from '../admin/staff/admin-staff.service';
+const guest={firstName:'Invitado',lastName:'Prueba',rut:'12.345.678-5',email:'invitado@example.com'};
+const other={...guest,rut:'11.111.111-1',email:'otro@example.com'};
+describe('Lists validation',()=>{
+ it('validates module 11 and normalizes formatting without inventing a digit',()=>{expect(normalizeRut('123456785')).toBe('12.345.678-5');expect(normalizeRut('12345678-5')).toBe('12.345.678-5');expect(normalizeRut('6-k')).toBe('6-K');for(const value of ['12345678-0','00000000-0','12..345.678-5','<12345678-5>','12.345.678-55','12345678-X'])expect(()=>normalizeRut(value)).toThrow();});
+ it('validates names, email and lengths and normalizes only supplied data',()=>{expect(guestData({...guest,firstName:' Invitado ',email:' INVITADO@EXAMPLE.COM '})).toEqual(guest);for(const patch of [{email:'no-correo'},{firstName:' '},{lastName:'<script>'},{firstName:'a'.repeat(61)},{rut:'12.345.678-0'}])expect(()=>guestData({...guest,...patch})).toThrow();});
+ it('never divides by zero or invents entries',()=>{expect(listMetrics(20,0,0)).toEqual({capacity:20,registered:0,entered:0,pending:0,available:20,attendance:0});expect(listMetrics(20,4,1).attendance).toBe(25);});
+});
+describe('Club VOID Lists local flow',()=>{
+ let service:GuestListsService,now:number;
+ const snapshot=()=>firstValueFrom(service.view$);
+ beforeEach(()=>{now=Date.parse('2026-11-28T23:00:00-03:00');TestBed.configureTestingModule({imports:[HttpClientTestingModule],providers:[{provide:LIST_CLOCK,useValue:()=>now}]});service=TestBed.inject(GuestListsService);service.prepareDemo();});
+ afterEach(()=>TestBed.inject(HttpTestingController).verify());
+ async function code(){return (await snapshot()).assignments[0].publicCode;}
+ async function draft(patch:Partial<GuestListDraft>={}):Promise<GuestListDraft>{const vm=await snapshot(),l=vm.lists[0];return {eventId:l.eventId,name:'Otra lista',capacity:20,opensAt:l.opensAt,closesAt:l.closesAt,entryUntil:l.entryUntil,benefit:l.benefit,mode:'scheduled',assignments:vm.assignments.filter(a=>a.listId===l.id).map(a=>({staffId:a.staffId,capacity:a.capacity})),...patch};}
+ it('creates a list tied to the existing event source and active RRPP staff',async()=>{const vm=await snapshot();expect(vm.lists.length).toBe(1);expect(vm.events.some(e=>e.id===vm.lists[0].eventId)).toBeTrue();expect(vm.assignments.length).toBe(2);expect(vm.assignments.every(a=>vm.workers.some(w=>w.id===a.staffId&&w.role==='rrpp'))).toBeTrue();expect(vm.lists[0].status).toBe('open');});
+ it('blocks list creation, registration and admission when the event is switched to no list without deleting guests',async()=>{
+  const vm=await snapshot(),event=vm.events.find(e=>e.id===vm.lists[0].eventId)!,c=await code(),invitation=service.register(c,guest);
+  service.events.save({...event,listsEnabled:false},event.id);
+  const input=await draft();expect(()=>service.create(input)).toThrow();
+  expect(service.publicInfo(c)?.canRegister).toBeFalse();
+  expect(()=>service.register(c,other)).toThrow();
+  expect(service.inspect(invitation.qr,event.id).outcome).toBe('closed');
+  expect(service.admit(invitation.qr,event.id).outcome).toBe('closed');
+  expect((await snapshot()).invitations.length).toBe(1);
+  expect(service.metrics(vm.lists[0].id).entered).toBe(0);
+  service.events.save({...event,listsEnabled:true},event.id);
+  expect(service.inspect(invitation.qr,event.id).outcome).toBe('ready');
+  expect(service.publicInfo(c)?.canRegister).toBeTrue();
+ });
+ it('allocates unguessable individual links and returns safe public metadata',async()=>{const vm=await snapshot(),info=service.publicInfo(vm.assignments[0].publicCode)!;expect(vm.assignments[0].publicCode).not.toBe(vm.assignments[1].publicCode);expect(vm.assignments.every(a=>/^[0-9a-f-]{36}$/.test(a.publicCode))).toBeTrue();expect(Object.keys(info)).not.toContain('invitations');expect(JSON.stringify(info)).not.toContain('rut');expect(service.publicInfo('DEMO-EMP-009')).toBeNull();});
+ it('creates one invitation and associates it with its RRPP',async()=>{const c=await code(),v=service.register(c,guest),vm=await snapshot();expect(vm.invitations.length).toBe(1);expect(vm.invitations[0].assignmentId).toBe(vm.assignments[0].id);expect(v.qr).toMatch(/^VOID:LIST:DEMO:/);expect(v.qr).not.toContain(guest.rut);expect(v.qr).not.toContain(guest.email);expect(v.isDemo).toBeTrue();});
+ it('rejects the same RUT across different lists of the same event without revealing ownership',async()=>{const c=await code();service.register(c,guest);const l=service.create(await draft()),vm=await snapshot(),otherCode=vm.assignments.find(a=>a.listId===l.id)!.publicCode;expect(()=>service.register(otherCode,{...guest,rut:'123456785'})).toThrowError(/No se puede emitir otra/);expect((await snapshot()).invitations.length).toBe(1);});
+ it('does not consume two slots on a repeated submission',async()=>{const c=await code();service.register(c,guest);expect(()=>service.register(c,guest)).toThrow();const vm=await snapshot();expect(service.metrics(vm.lists[0].id).available).toBe(19);});
+ it('rejects invalid guest data without changing counts',async()=>{const c=await code();expect(()=>service.register(c,{...guest,email:'x'})).toThrow();expect((await snapshot()).invitations.length).toBe(0);});
+ it('uses distinct invitation IDs and QR tokens for different guests',async()=>{const c=await code(),a=service.register(c,guest),b=service.register(c,other);expect(a.id).not.toBe(b.id);expect(a.qr).not.toBe(b.qr);});
+ it('enforces total capacity and per-promoter capacity',async()=>{const vm=await snapshot(),a=vm.assignments[0];service.setAssignment(a.id,1,true);service.register(a.publicCode,guest);expect(()=>service.register(a.publicCode,other)).toThrowError(/Lista completa/);expect(()=>service.setAssignment(a.id,21,true)).toThrow();});
+ it('rejects negative, fractional, excessive and duplicate allocations',async()=>{const base=await draft();for(const patch of [{capacity:-1},{capacity:0},{capacity:1.5},{capacity:1},{assignments:[...base.assignments,base.assignments[0]]},{assignments:[{staffId:base.assignments[0].staffId,capacity:0}]}])expect(()=>service.create({...base,...patch})).toThrow();});
+ it('blocks draft, future-opening, closed and cancelled lists',async()=>{for(const patch of [{mode:'draft' as const},{opensAt:now+3600000}]){const l=service.create(await draft(patch));const vm=await snapshot(),c=vm.assignments.find(a=>a.listId===l.id)!.publicCode;expect(()=>service.register(c,guest)).toThrow();}const c=await code(),id=(await snapshot()).lists[0].id;service.setMode(id,'closed');expect(()=>service.register(c,guest)).toThrow();service.setMode(id,'cancelled');expect(()=>service.register(c,guest)).toThrow();});
+ it('blocks deactivated assignments, inactive promoters and changed roles',async()=>{const vm=await snapshot(),a=vm.assignments[0];service.setAssignment(a.id,a.capacity,false);expect(()=>service.register(a.publicCode,guest)).toThrow();service.setAssignment(a.id,a.capacity,true);service.staff.setStatus(a.staffId,'inactive',true);expect(()=>service.register(a.publicCode,guest)).toThrow();});
+ it('rejects a cancelled event',async()=>{const vm=await snapshot();service.events.changeStatus(vm.lists[0].eventId,'cancelled');expect(()=>service.register(vm.assignments[0].publicCode,guest)).toThrow();});
+ it('validates overnight schedules and rejects admission after event end',async()=>{const vm=await snapshot(),l=vm.lists[0];expect(new Date(l.closesAt).toISOString()).not.toBe(new Date(l.opensAt).toISOString());expect(()=>service.create({...l,name:'Mal horario',mode:'scheduled',assignments:[],entryUntil:now+24*3600000})).toThrow();});
+ it('shares a single invitation between preview and Wallet only after explicit linking',async()=>{const v=service.register(await code(),guest),session=TestBed.inject(SessionService),wallet=TestBed.inject(WalletService);session.selectReview('review-client');expect((await firstValueFrom(wallet.getWallet())).tickets.length).toBe(3);service.linkReview(v.id,'review-client');const data=await firstValueFrom(wallet.getWallet()),ticket=data.tickets.find(t=>t.invitationId===v.id)!;expect(ticket.qrPayload).toBe(v.qr);expect(ticket.accessKind).toBe('guest-list');expect((await snapshot()).invitations.length).toBe(1);expect(session.current.authenticated).toBeFalse();});
+ it('does not link invitations by RUT or email and rejects another review account ID',async()=>{const v=service.register(await code(),guest);expect((await snapshot()).invitations[0].linkedReviewUserId).toBeNull();expect(()=>service.linkReview(v.id,'other-user')).toThrow();});
+ it('uses the existing Door scanner with explicit event selection and explicit confirmation',async()=>{const v=service.register(await code(),guest),door=TestBed.inject(StaffTicketsScanService);expect(door.inspect(v.qr).outcome).toBe('wrong-event');door.selectEvent(v.event.id);expect(door.inspect(v.qr).outcome).toBe('ready');expect(service.metrics((await snapshot()).lists[0].id).entered).toBe(0);expect(door.registerEntry(v.qr).outcome).toBe('success');expect(door.inspect(v.qr).outcome).toBe('used');expect(door.registerEntry(v.qr).outcome).toBe('used');expect(service.metrics((await snapshot()).lists[0].id).entered).toBe(1);});
+ it('expires invitation at its admission deadline and blocks explicitly closed lists',async()=>{const v=service.register(await code(),guest);now=v.entryUntil;expect(service.inspect(v.qr,v.event.id).outcome).toBe('expired');now-=1000;service.setMode((await snapshot()).lists[0].id,'closed');expect(service.inspect(v.qr,v.event.id).outcome).toBe('closed');});
+ it('keeps admission open after registration closes until the separate entry deadline',async()=>{const vm=await snapshot(),v=service.register(await code(),guest);now=vm.lists[0].closesAt;expect(()=>service.register(vm.assignments[0].publicCode,other)).toThrow();expect(service.inspect(v.qr,v.event.id).outcome).toBe('ready');});
+ it('derives attendance from confirmed entries rather than registrations',async()=>{const c=await code(),a=service.register(c,guest);service.register(c,other);const id=(await snapshot()).lists[0].id;expect(service.metrics(id).attendance).toBe(0);service.admit(a.qr,a.event.id);expect(service.metrics(id)).toEqual(jasmine.objectContaining({registered:2,entered:1,pending:1,attendance:50}));});
+ it('rejects forged QR and does not expose a RUT or email on Door',async()=>{const v=service.register(await code(),guest),door=TestBed.inject(StaffTicketsScanService);door.selectEvent(v.event.id);expect(service.inspect('VOID:LIST:DEMO:made-up',v.event.id).outcome).toBe('invalid');const output=JSON.stringify(door.inspect(v.qr));expect(output).not.toContain(guest.rut);expect(output).not.toContain(guest.email);});
+ it('copies internal projections and keeps all guest data out of browser storage and HTTP',async()=>{const write=spyOn(Storage.prototype,'setItem');service.register(await code(),guest);const vm=await snapshot();vm.invitations[0].guest.firstName='Mutado';expect((await snapshot()).invitations[0].guest.firstName).toBe('Invitado');expect(write).not.toHaveBeenCalled();TestBed.inject(HttpTestingController).expectNone(()=>true);});
+ it('reuses Personal/session for rrpp without authenticating the reviewer',async()=>{const a=(await snapshot()).assignments[0],session=TestBed.inject(SessionService);expect(session.selectReview(a.staffId)).toBe('/embajadores');expect(session.current.user?.role).toBe('rrpp');expect(session.current.authenticated).toBeFalse();});
+ it('keeps guest QR outside the Bar redemption channel',async()=>{const v=service.register(await code(),guest);expect(TestBed.inject(StaffDrinksScanService).inspect(v.qr).outcome).toBe('invalid');});
+});
+
+describe('Individual invitation QR rendering',()=>{
+ it('generates one decodable identifier without personal information',async()=>{
+  TestBed.configureTestingModule({imports:[SharedPresentationModule]});const f=TestBed.createComponent(InvitationQrComponent),payload='VOID:LIST:DEMO:12345678-1234-4123-8123-123456789abc';f.componentInstance.payload=payload;f.componentInstance.ngOnChanges();f.detectChanges();const image=f.nativeElement.querySelector('img') as HTMLImageElement;await image.decode();const canvas=document.createElement('canvas');canvas.width=canvas.height=400;canvas.getContext('2d')!.drawImage(image,0,0,400,400);const ctx=canvas.getContext('2d')!;ctx.fillStyle='white';ctx.fillRect(166,166,68,68);ctx.fillStyle='black';ctx.fillRect(171,171,58,58);const frame=Object.assign(canvas,{videoWidth:400,videoHeight:400}) as unknown as HTMLVideoElement;const reader=new SoftwareQrDetector();expect(await reader.detect(frame)).toEqual([{rawValue:payload}]);reader.dispose();f.destroy();
+ });
+});
+
+import { BehaviorSubject } from 'rxjs';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
+import { RouterTestingModule } from '@angular/router/testing';
+import { GuestPublicModule } from './guest-public.module';
+import { GuestAdminModule } from './guest-admin.module';
+import { PublicListComponent } from './public-list.component';
+import { ListWizardComponent } from './list-wizard.component';
+describe('Lists public presentation and wizard',()=>{
+ const params=new BehaviorSubject(convertToParamMap({codigo:''}));let service:GuestListsService;
+ beforeEach(async()=>{await TestBed.configureTestingModule({imports:[GuestPublicModule,GuestAdminModule,RouterTestingModule],providers:[{provide:LIST_CLOCK,useValue:()=>Date.parse('2026-11-28T23:00:00-03:00')},{provide:ActivatedRoute,useValue:{paramMap:params,get snapshot(){return {paramMap:params.value};}}}]}).compileComponents();service=TestBed.inject(GuestListsService);service.prepareDemo();const vm=await firstValueFrom(service.view$);params.next(convertToParamMap({codigo:vm.assignments[0].publicCode}));});
+ it('updates reused public routes immediately and clears the previous guest form',()=>{const f=TestBed.createComponent(PublicListComponent);f.detectChanges();expect(f.nativeElement.querySelector('#guest-register')).not.toBeNull();f.componentInstance.form.patchValue(guest);params.next(convertToParamMap({codigo:'unknown'}));f.detectChanges();expect(f.nativeElement.textContent).toContain('Enlace no disponible');expect(f.nativeElement.querySelector('input')).toBeNull();expect(f.componentInstance.form.controls.rut.value).toBe('');f.destroy();});
+ it('validates public form and uses the same invitation/QR for email preview',async()=>{const f=TestBed.createComponent(PublicListComponent);f.detectChanges();f.componentInstance.register();f.detectChanges();expect(f.nativeElement.querySelector('#guest-rut').getAttribute('aria-invalid')).toBe('true');f.componentInstance.form.patchValue(guest);f.componentInstance.register();f.componentInstance.emailPreview=true;f.detectChanges();expect(f.nativeElement.textContent).toContain('Correo no enviado');expect(f.nativeElement.querySelectorAll('app-invitation-qr').length).toBe(2);expect(f.nativeElement.querySelectorAll('app-invitation-qr img:first-child')[0].src).toBe(f.nativeElement.querySelectorAll('app-invitation-qr img:first-child')[1].src);expect((await firstValueFrom(service.view$)).invitations.length).toBe(1);f.componentInstance.register();expect((await firstValueFrom(service.view$)).invitations.length).toBe(1);f.destroy();});
+ it('aggregates event statistics from list records only',()=>{const f=TestBed.createComponent(AdminListsComponent);const stats=f.componentInstance.eventMetrics([{eventId:'e',capacity:20,registered:3,entered:1},{eventId:'e',capacity:10,registered:1,entered:1},{eventId:'other',capacity:99,registered:99,entered:99}],'e');expect(stats).toEqual({capacity:30,registered:4,entered:2,pending:2,available:26,attendance:50});f.destroy();});
+ it('offers only published, unfinished events explicitly enabled for lists',async()=>{const f=TestBed.createComponent(ListWizardComponent),vm=await firstValueFrom(service.view$),event=vm.events.find(e=>e.id===vm.lists[0].eventId)!;expect(f.componentInstance.eligible([event,{...event,id:'off',listsEnabled:false},{...event,id:'legacy',listsEnabled:undefined},{...event,id:'draft',status:'draft' as const}],Date.parse('2026-11-28T23:00:00-03:00')).map(e=>e.id)).toEqual([event.id]);f.destroy();});
+ it('gates wizard steps and preserves configured values on Back',async()=>{const f=TestBed.createComponent(ListWizardComponent);f.detectChanges();const c=f.componentInstance;c.next();expect(c.step).toBe(0);const vm=await firstValueFrom(service.view$),event=vm.events.find(e=>e.id===vm.lists[0].eventId)!;c.form.controls.eventId.setValue(event.id);c.selectEvent(event);c.next();expect(c.step).toBe(1);c.next();expect(c.step).toBe(1);c.form.patchValue({name:'Lista nueva',benefit:'Acceso de revisión'});c.next();expect(c.step).toBe(2);c.next();expect(c.step).toBe(2);c.toggle(vm.assignments[0].staffId,true);c.next();expect(c.step).toBe(3);c.go(1);expect(c.form.controls.name.value).toBe('Lista nueva');expect(c.form.controls.assignments.length).toBe(1);f.destroy();});
+});

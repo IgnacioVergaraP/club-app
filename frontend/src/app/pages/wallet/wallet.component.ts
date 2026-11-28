@@ -1,8 +1,13 @@
+import { registerLocaleData } from '@angular/common';
+import localeEsCl from '@angular/common/locales/es-CL';
 import { Component, ElementRef, QueryList, ViewChildren } from '@angular/core';
 import { BehaviorSubject, combineLatest, defer, of } from 'rxjs';
 import { catchError, map, startWith, switchMap } from 'rxjs/operators';
 import { WalletData, WalletTicketStatus, WalletDrinkStatus } from '../../models/wallet.model';
 import { WalletService } from '../../services/wallet.service';
+
+// Wallet also opens directly, before the lazy administration module registers its locale.
+registerLocaleData(localeEsCl);
 
 type Section = 'tickets' | 'drinks' | 'history';
 interface WalletState { loading: boolean; error: boolean; data: WalletData | null; }

@@ -3,7 +3,7 @@ import { BehaviorSubject, combineLatest, map, take } from 'rxjs';
 import { AdminDrinksService } from '../drinks/admin-drinks.service';
 import { IngredientDraft, InventoryMovement, InventoryState, MovementKind, RecipeDraft } from './inventory.model';
 import { initialInventory } from './inventory.data';
-import { ingredientLabel, inventorySummary, normalize, recipeCapacity, stockFor, stockRows, validateIngredient, validateRecipe, whole } from './inventory.rules';
+import { movementBalance, movementDelta, ingredientLabel, inventorySummary, normalize, recipeCapacity, stockFor, stockRows, validateIngredient, validateRecipe, whole } from './inventory.rules';
 export const INVENTORY_CLOCK=new InjectionToken<()=>Date>('Inventory clock',{providedIn:'root',factory:()=>()=>new Date()});
 const copy=<T>(value:T):T=>JSON.parse(JSON.stringify(value));
 @Injectable()
@@ -42,7 +42,7 @@ export class AdminInventoryService {
     this.state.next({...s,recipes:id?s.recipes.map(r=>r.id===id?recipe:r):[...s.recipes,recipe]});this.notice.next(`${recipe.name}: receta guardada sin descontar stock.`);return recipe.id;
   }));}
   private movement(ingredientId:string,kind:MovementKind,quantity:number,reason:string,before:number,label:string,unit:InventoryMovement['unit']):InventoryMovement {
-    const sequence=this.state.value.movements.length+1,delta=kind==='out'||kind==='loss'?-quantity:quantity;
-    return {id:`DEMO-MOV-${sequence}`,sequence,ingredientId,label,unit,kind,quantity,delta,at:this.clock().toISOString(),reason,before,after:before+delta,isDemo:true};
+    const sequence=this.state.value.movements.length+1,delta=movementDelta(kind,quantity);
+    return {id:`DEMO-MOV-${sequence}`,sequence,ingredientId,label,unit,kind,quantity,delta,at:this.clock().toISOString(),reason,before,after:movementBalance(before,kind,quantity),isDemo:true};
   }
 }
