@@ -10,6 +10,7 @@
     <section class="card" aria-labelledby="personal-title">
       <div class="section-heading"><h2 id="personal-title">Mis datos</h2><button *ngIf="!editing" class="edit-button" type="button" (click)="edit(profile)">Editar datos</button></div>
       <dl *ngIf="!editing"><div><dt>Nombre</dt><dd>{{ profile.name }}</dd></div><div><dt>Correo electrónico</dt><dd>{{ profile.email }}</dd></div><div><dt>Teléfono</dt><dd>{{ profile.phone || 'No indicado' }}</dd></div><div><dt>Fecha de nacimiento</dt><dd>{{ profile.birthDate ? (profile.birthDate | date:'dd/MM/yyyy':'UTC') : 'No indicada' }}</dd></div></dl>
+      <app-view-back *ngIf="editing" [local]="true" label="Volver a mi perfil" (back)="cancel()"/>
       <form *ngIf="editing" [formGroup]="form" (ngSubmit)="save()" novalidate aria-label="Editar datos">
         <label for="profile-name">Nombre <span>(obligatorio)</span></label>
         <input #nameInput id="profile-name" type="text" formControlName="name" [attr.maxlength]="limits.name" autocomplete="off" aria-describedby="name-help name-error" [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid">

@@ -7,6 +7,7 @@
     <symbol id="wallet-icon-qr" viewBox="0 0 24 24"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12-3v3h-3v6h3m3-9h3v3m-3 3h3v3h-3z"/></symbol>
     <symbol id="wallet-icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
   </defs></svg>
+  <app-view-back *ngIf="view.section!=='tickets'" [local]="true" label="Volver a mi Wallet" (back)="selectSection('tickets')"/>
   <header class="wallet-heading"><div><h1 id="wallet-title">Mi Wallet</h1><p>Entradas, consumos y tus noches en un solo lugar.</p></div></header>
   
 

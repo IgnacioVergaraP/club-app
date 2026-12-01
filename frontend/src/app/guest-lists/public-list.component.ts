@@ -11,6 +11,7 @@ import { formatPromotionTime } from '../admin/promotions/promotion.rules';
 @Component({selector:'app-public-list',standalone:false,templateUrl:'./public-list.component.html',styleUrls:['./lists.shared.scss']})
 export class PublicListComponent {
  readonly service=inject(GuestListsService);readonly session=inject(SessionService);private readonly route=inject(ActivatedRoute);
+ get returnRoute(){const source=this.route.snapshot.queryParamMap?.get('desde');return source==='admin'?'/admin/listas':source==='embajadores'?'/embajadores':null;}
  get code(){return this.route.snapshot.paramMap.get('codigo')||'';}
  readonly info$=combineLatest([this.service.view$,this.route.paramMap]).pipe(map(([,params])=>this.service.publicInfo(params.get('codigo')||'')));receipt:InvitationPresentation|null=null;emailPreview=false;error='';message='';busy=false;readonly date=formatPromotionTime;
  readonly form=new FormGroup({firstName:new FormControl('',{nonNullable:true,validators:[Validators.required,Validators.maxLength(60),Validators.pattern(/^[\p{L}\p{M}]+(?:[ '\u2019-][\p{L}\p{M}]+)*$/u)]}),lastName:new FormControl('',{nonNullable:true,validators:[Validators.required,Validators.maxLength(60),Validators.pattern(/^[\p{L}\p{M}]+(?:[ '\u2019-][\p{L}\p{M}]+)*$/u)]}),rut:new FormControl('',{nonNullable:true,validators:[Validators.required,c=>{try{normalizeRut(c.value);return null;}catch{return {rut:true};}}]}),email:new FormControl('',{nonNullable:true,validators:[Validators.required,Validators.email,Validators.maxLength(254)]})});

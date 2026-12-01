@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-01",
+  "browser": "Chrome Headless real, isolated profile; local Angular development; no payment session created",
+  "matrix": [
+    {
+      "label": "wallet-subtab",
+      "width": 320
+    },
+    {
+      "label": "wallet-subtab",
+      "width": 390
+    },
+    {
+      "label": "wallet-subtab",
+      "width": 768
+    },
+    {
+      "label": "wallet-subtab",
+      "width": 1280
+    },
+    {
+      "label": "profile-edit-back",
+      "width": 320
+    },
+    {
+      "label": "profile-edit-back",
+      "width": 390
+    },
+    {
+      "label": "profile-edit-back",
+      "width": 768
+    },
+    {
+      "label": "profile-edit-back",
+      "width": 1280
+    },
+    {
+      "label": "event-parent-back",
+      "width": 320
+    },
+    {
+      "label": "event-parent-back",
+      "width": 390
+    },
+    {
+      "label": "event-parent-back",
+      "width": 768
+    },
+    {
+      "label": "event-parent-back",
+      "width": 1280
+    },
+    {
+      "label": "event-wizard-back",
+      "width": 320
+    },
+    {
+      "label": "event-wizard-back",
+      "width": 390
+    },
+    {
+      "label": "event-wizard-back",
+      "width": 768
+    },
+    {
+      "label": "event-wizard-back",
+      "width": 1280
+    },
+    {
+      "label": "drink-form-back",
+      "width": 320
+    },
+    {
+      "label": "drink-form-back",
+      "width": 390
+    },
+    {
+      "label": "drink-form-back",
+      "width": 768
+    },
+    {
+      "label": "drink-form-back",
+      "width": 1280
+    },
+    {
+      "label": "promotion-wizard-back",
+      "width": 320
+    },
+    {
+      "label": "promotion-wizard-back",
+      "width": 390
+    },
+    {
+      "label": "promotion-wizard-back",
+      "width": 768
+    },
+    {
+      "label": "promotion-wizard-back",
+      "width": 1280
+    },
+    {
+      "label": "list-wizard-back",
+      "width": 320
+    },
+    {
+      "label": "list-wizard-back",
+      "width": 390
+    },
+    {
+      "label": "list-wizard-back",
+      "width": 768
+    },
+    {
+      "label": "list-wizard-back",
+      "width": 1280
+    },
+    {
+      "label": "registration-preview-back",
+      "width": 320
+    },
+    {
+      "label": "registration-preview-back",
+      "width": 390
+    },
+    {
+      "label": "registration-preview-back",
+      "width": 768
+    },
+    {
+      "label": "registration-preview-back",
+      "width": 1280
+    },
+    {
+      "label": "inventory-history-back",
+      "width": 320
+    },
+    {
+      "label": "inventory-history-back",
+      "width": 390
+    },
+    {
+      "label": "inventory-history-back",
+      "width": 768
+    },
+    {
+      "label": "inventory-history-back",
+      "width": 1280
+    },
+    {
+      "label": "settings-subtab-back",
+      "width": 320
+    },
+    {
+      "label": "settings-subtab-back",
+      "width": 390
+    },
+    {
+      "label": "settings-subtab-back",
+      "width": 768
+    },
+    {
+      "label": "settings-subtab-back",
+      "width": 1280
+    },
+    {
+      "label": "scanner-result-back",
+      "width": 320
+    },
+    {
+      "label": "scanner-result-back",
+      "width": 390
+    },
+    {
+      "label": "scanner-result-back",
+      "width": 768
+    },
+    {
+      "label": "scanner-result-back",
+      "width": 1280
+    },
+    {
+      "label": "register-back",
+      "width": 320
+    },
+    {
+      "label": "register-back",
+      "width": 390
+    },
+    {
+      "label": "register-back",
+      "width": 768
+    },
+    {
+      "label": "register-back",
+      "width": 1280
+    }
+  ],
+  "screenshots": [
+    "wallet-subtab-320.png",
+    "wallet-subtab-390.png",
+    "wallet-subtab-768.png",
+    "wallet-subtab-1280.png",
+    "profile-edit-back-320.png",
+    "profile-edit-back-390.png",
+    "profile-edit-back-768.png",
+    "profile-edit-back-1280.png",
+    "event-parent-back-320.png",
+    "event-parent-back-390.png",
+    "event-parent-back-768.png",
+    "event-parent-back-1280.png",
+    "event-wizard-back-320.png",
+    "event-wizard-back-390.png",
+    "event-wizard-back-768.png",
+    "event-wizard-back-1280.png",
+    "drink-form-back-320.png",
+    "drink-form-back-390.png",
+    "drink-form-back-768.png",
+    "drink-form-back-1280.png",
+    "promotion-wizard-back-320.png",
+    "promotion-wizard-back-390.png",
+    "promotion-wizard-back-768.png",
+    "promotion-wizard-back-1280.png",
+    "list-wizard-back-320.png",
+    "list-wizard-back-390.png",
+    "list-wizard-back-768.png",
+    "list-wizard-back-1280.png",
+    "registration-preview-back-320.png",
+    "registration-preview-back-390.png",
+    "registration-preview-back-768.png",
+    "registration-preview-back-1280.png",
+    "inventory-history-back-320.png",
+    "inventory-history-back-390.png",
+    "inventory-history-back-768.png",
+    "inventory-history-back-1280.png",
+    "settings-subtab-back-320.png",
+    "settings-subtab-back-390.png",
+    "settings-subtab-back-768.png",
+    "settings-subtab-back-1280.png",
+    "scanner-result-back-320.png",
+    "scanner-result-back-390.png",
+    "scanner-result-back-768.png",
+    "scanner-result-back-1280.png",
+    "register-back-320.png",
+    "register-back-390.png",
+    "register-back-768.png",
+    "register-back-1280.png"
+  ],
+  "keyboard": [],
+  "flows": {},
+  "errors": [],
+  "writes": [],
+  "httpErrors": [],
+  "checks": [
+    {
+      "dialog": "confirm",
+      "accepted": false
+    },
+    {
+      "dialog": "confirm",
+      "accepted": true
+    },
+    {
+      "dialog": "confirm",
+      "accepted": true
+    }
+  ],
+  "paid": false,
+  "result": "PASS",
+  "validation": {
+    "angularBefore": "591/591 PASS",
+    "angularAfter": "598/598 PASS",
+    "sameDocumentAcrossNavigation": true,
+    "clientMainScreensWithoutBack": 5,
+    "adminMainScreensWithoutBack": 10,
+    "developmentBuild": "PASS",
+    "deploymentBuild": "PASS; 845.08 kB initial; estimated transfer 179.53 kB",
+    "physicalIPhoneTested": false,
+    "deployed": false
+  }
+}

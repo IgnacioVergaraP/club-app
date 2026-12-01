@@ -1,3 +1,4 @@
+<app-view-back route="/admin/tragos" label="Volver a Tragos"/>
 <section aria-labelledby="drink-form-heading"><header class="heading"><div><p class="eyebrow">CARTA VOID</p><h1 id="drink-form-heading">{{ id?'Editar trago':'Nuevo trago' }}</h1><p>Una fotografía, un buen nombre y todo listo para tu carta.</p></div><span class="save-state" role="status">{{ hasUnsavedChanges?'Cambios sin guardar':'Sin cambios pendientes' }}</span></header>
 <div class="notice" *ngIf="missing; else editor" role="alert"><h2>Trago no disponible</h2><p>Este registro no existe en la sesión actual. Las variantes nuevas desaparecen al recargar.</p><a routerLink="/admin/tragos">Volver a la carta</a></div>
 <ng-template #editor><div class="editor-layout"><form [formGroup]="form" (ngSubmit)="save()" novalidate>

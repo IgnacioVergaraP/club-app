@@ -1,3 +1,4 @@
+<app-view-back [route]="id&&!missing?['/admin/eventos',id]:'/admin/eventos'" [label]="id&&!missing?'Volver al evento':'Volver a Eventos'" [step]="step" [disabled]="saving" (back)="go(step-1)"/>
 <section aria-labelledby="form-heading">
 <header class="wizard-header"><div><p class="eyebrow">CLUB VOID · EVENTOS</p><h1 id="form-heading">{{ id ? 'Editar evento' : 'Crear evento' }}</h1><p>Prepara tu próxima noche, paso a paso.</p></div><span class="save-state" role="status">{{ hasUnsavedChanges ? 'Cambios sin guardar' : 'Sin cambios pendientes' }}</span></header>
 <div *ngIf="missing; else wizard" class="notice" role="alert"><h2>Evento no disponible</h2><p>Puede haberse perdido al recargar la Revisión.</p><a routerLink="/admin/eventos">Volver al listado</a></div>

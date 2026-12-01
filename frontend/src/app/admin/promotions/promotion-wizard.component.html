@@ -1,4 +1,4 @@
-<a class="back" routerLink="/admin/promociones">‹ Promociones</a>
+<app-view-back route="/admin/promociones" label="Volver a Promociones" [step]="step" [disabled]="saving" (back)="go(step-1)"/>
 <header class="heading"><div><small>ADMINISTRACIÓN · CLUB VOID</small><h1>{{id ? 'Editar promoción' : 'Crear promoción'}}</h1><p>Crea una promoción en seis pasos simples.</p></div></header>
 <div class="empty" *ngIf="missing">Esta promoción no existe en la sesión. <a routerLink="/admin/promociones">Volver</a></div>
 <ng-container *ngIf="!missing">

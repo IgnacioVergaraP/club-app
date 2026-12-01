@@ -7,7 +7,7 @@ import { FintocRedirectService } from '../../services/payments/fintoc-redirect.s
 
 @Component({
   selector: 'app-payment-result', standalone: false,
-  template:`<section class="result"><h1>Resultado de Fintoc <span>Sandbox</span></h1>
+  template:`<section class="result"><app-view-back route="/tragos" label="Volver a Tragos" [queryParams]="{}"/><h1>Resultado de Fintoc <span>Sandbox</span></h1>
     <p *ngIf="cancelled">Volviste desde la opción de cancelación. Consultaremos el estado real del intento.</p>
     <p>El regreso desde Fintoc no confirma un pago. Esta prueba no mueve dinero real ni emite entradas o consumos.</p>
     <p *ngIf="orderId">Pedido: {{ orderId }}</p>

@@ -1,0 +1,16 @@
+import { Component } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { CanDeactivateFn, provideRouter, Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { SharedPresentationModule } from './shared-presentation.module';
+@Component({standalone:false,template:'<h1>Pantalla principal</h1>'}) class BackParent {}
+@Component({standalone:false,template:`<app-view-back route="/padre" label="Volver al listado" [step]="step" [disabled]="busy" (back)="step=step-1"/><input [value]="draft">`}) class BackChild {step=2;busy=false;draft='Borrador conservado';}
+describe('Explicit in-app back navigation',()=>{
+ let harness:RouterTestingHarness,allow:boolean;
+ beforeEach(async()=>{allow=true;const guard:CanDeactivateFn<BackChild>=()=>allow;await TestBed.configureTestingModule({imports:[SharedPresentationModule],declarations:[BackParent,BackChild],providers:[provideRouter([{path:'padre',component:BackParent},{path:'hijo',component:BackChild,canDeactivate:[guard]}])]}).compileComponents();harness=await RouterTestingHarness.create();});
+ it('moves between wizard steps locally without navigation, losing the draft or browser-history calls',async()=>{const c=await harness.navigateByUrl('/hijo',BackChild),router=TestBed.inject(Router),history=spyOn(window.history,'back');const navigate=spyOn(router,'navigateByUrl').and.callThrough();(harness.routeNativeElement!.querySelector('button') as HTMLButtonElement).click();harness.detectChanges();expect(c.step).toBe(1);expect(c.draft).toBe('Borrador conservado');expect(router.url).toBe('/hijo');expect(navigate).not.toHaveBeenCalled();expect(history).not.toHaveBeenCalled();});
+ it('returns to a known parent with its context even after opening the child directly',async()=>{const c=await harness.navigateByUrl('/hijo?period=past',BackChild);c.step=0;harness.detectChanges();expect(harness.routeNativeElement!.querySelector('a')!.getAttribute('href')).toBe('/padre?period=past');(harness.routeNativeElement!.querySelector('a') as HTMLAnchorElement).click();await harness.fixture.whenStable();expect(TestBed.inject(Router).url).toBe('/padre?period=past');});
+ it('honors the existing leave guard when backing out of an unsaved form',async()=>{const c=await harness.navigateByUrl('/hijo',BackChild);c.step=0;allow=false;harness.detectChanges();(harness.routeNativeElement!.querySelector('a') as HTMLAnchorElement).click();await harness.fixture.whenStable();expect(TestBed.inject(Router).url).toBe('/hijo');expect(c.draft).toBe('Borrador conservado');allow=true;(harness.routeNativeElement!.querySelector('a') as HTMLAnchorElement).click();await harness.fixture.whenStable();expect(TestBed.inject(Router).url).toBe('/padre');});
+ it('blocks back actions while busy and has an accessible touch target',async()=>{const c=await harness.navigateByUrl('/hijo',BackChild);c.busy=true;harness.detectChanges();const button=harness.routeNativeElement!.querySelector('button')!;(button as HTMLButtonElement).click();expect(button.disabled).toBeTrue();expect(button.getAttribute('aria-label')).toBe('Volver al paso anterior');expect(c.step).toBe(2);});
+ it('does not add a back control to the principal screen',async()=>{await harness.navigateByUrl('/padre');expect(harness.routeNativeElement!.querySelector('app-view-back')).toBeNull();});
+});

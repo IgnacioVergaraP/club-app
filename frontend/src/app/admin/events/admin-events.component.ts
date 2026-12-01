@@ -1,13 +1,14 @@
 import { compactEventMoment } from './admin-event-presentation';
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, Inject, OnDestroy, Optional } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { eventEndDate, eventInstant, nextEventDay } from './admin-event-dates';
-import { BehaviorSubject, combineLatest, map, startWith, timer } from 'rxjs';
+import { BehaviorSubject, combineLatest, map, startWith, Subscription, timer } from 'rxjs';
 import { AdminEventsService } from './admin-events.service';
 import { AdminEvent, AdminEventStatus, EVENT_STATUSES } from './admin-event.model';
 
 @Component({ selector: 'app-admin-events', standalone: false, templateUrl: './admin-events.component.html', styleUrls: ['./admin-events.component.scss'] })
-export class AdminEventsComponent {
+export class AdminEventsComponent implements OnDestroy {
+  private periodSubscription?:Subscription;
   readonly period$ = new BehaviorSubject<'upcoming' | 'past'>('upcoming');
   readonly statuses = EVENT_STATUSES;
   message = '';
@@ -25,7 +26,7 @@ export class AdminEventsComponent {
   endDate=eventEndDate;
   readonly nextDay=nextEventDay;
   trackEvent(_:number,event:AdminEvent){return event.id;}
-  selectPeriod(period: 'upcoming' | 'past'): void { this.period$.next(period); }
+  selectPeriod(period: 'upcoming' | 'past'): void { this.period$.next(period);if(this.route)void this.router.navigate([],{relativeTo:this.route,queryParams:{period},queryParamsHandling:'merge',replaceUrl:true}); }
   periodKey(event: KeyboardEvent, period: 'upcoming' | 'past'): void {
     let next: 'upcoming' | 'past';
     if (event.key === 'Home') next = 'upcoming';
@@ -34,7 +35,8 @@ export class AdminEventsComponent {
     else return;
     event.preventDefault(); this.selectPeriod(next); document.getElementById('events-tab-' + next)?.focus();
   }
-  constructor(private readonly service: AdminEventsService, private readonly router:Router) {}
+  constructor(private readonly service: AdminEventsService, private readonly router:Router,@Optional() @Inject(ActivatedRoute) private readonly route?:ActivatedRoute) {this.periodSubscription=route?.queryParamMap.subscribe(params=>this.period$.next(params.get('period')==='past'?'past':'upcoming'));}
+  ngOnDestroy(){this.periodSubscription?.unsubscribe();}
   label(status: AdminEventStatus): string { return this.statuses.find(item => item.value === status)!.label; }
   duplicate(event:AdminEvent):void{this.error='';try{const copy=this.service.duplicate(event.id);void this.router.navigate(['/admin/eventos',copy.id,'editar']);}catch(error){this.error=(error as Error).message;}}
   changeStatus(event: AdminEvent, target: Event): void {

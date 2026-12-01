@@ -50,6 +50,7 @@ describe('WalletComponent', () => {
     expect(page.querySelectorAll('.activity-card .record-demo').length).toBe(0);
     expect(page.textContent).toContain('no es un comprobante');
   }));
+  it('shows back only in internal Wallet sections and returns without reloading its data', check(()=>{const page=render();expect(page.querySelector('app-view-back')).toBeNull();tab('drinks');expect(page.querySelector('app-view-back button')!.getAttribute('aria-label')).toBe('Volver a mi Wallet');(page.querySelector('app-view-back button') as HTMLButtonElement).click();fixture.detectChanges();expect(page.querySelector('#wallet-tab-tickets')!.getAttribute('aria-selected')).toBe('true');expect(page.querySelector('app-view-back')).toBeNull();expect(service.getWallet.calls.count()).toBe(1);}));
   it('presenta las pestañas sin indicadores ni próxima noche asociada', check(()=>{
     const page=render();
     expect(page.querySelector('.overview')).toBeNull();

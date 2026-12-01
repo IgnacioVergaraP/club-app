@@ -1,0 +1,99 @@
+CLUB VOID — CORRECCIÓN DE NAVEGACIÓN INTERNA
+Flecha de regreso en subpantallas y pasos
+Fecha: 01-12-2026
+
+1. ALCANCE Y DECISIÓN DEL PRODUCT OWNER
+Solicitud: incorporar la flecha de regreso que faltaba en vistas secundarias, como navegación interna de app y no como Atrás del navegador.
+Aclaración expresa: NO mostrarla en las pantallas del menú principal; SÍ en subpantallas.
+Se mantienen sin flecha los accesos principales de Inicio, Noches, Tragos, Wallet y Perfil y los estados iniciales de las secciones administrativas. Las secciones internas de Wallet, Inventario, Promociones, Configuración, Listas y Embajadores pueden volver a su vista inicial sin salir de ese módulo.
+No se añade una pila de historial del navegador, redirección externa, recarga del documento o persistencia nueva. Se utilizan RouterLink para un padre conocido y callbacks de componentes para pasos o paneles locales.
+
+2. COMPORTAMIENTO IMPLEMENTADO
+Nuevo componente compartido ViewBackComponent:
+- Flecha SVG, etiqueta accesible, foco visible y objetivo táctil de al menos 44 px.
+- Vuelta a una ruta interna explícita; conserva los parámetros de contexto cuando corresponde o permite indicar parámetros propios.
+- En un asistente, retrocede mediante su función go existente y conserva el FormGroup. En el primer paso vuelve al padre.
+- Acción local para cerrar detalles integrados o regresar al contenido principal del mismo componente, sin recrear la página ni consultar su servicio otra vez.
+- Respeta disabled durante operaciones activas. Las salidas por Router continúan atravesando las guardas canDeactivate existentes.
+No usa history.back(), location.back(), location.href ni location.reload(). La URL puede cambiar con Angular Router sin cargar otro documento.
+
+3. COBERTURA
+Cliente:
+- Se conservan las flechas existentes de detalle de noche, resumen de entradas, Carrito, Checkout y QR/Detalle de Wallet.
+- Wallet: Tragos/Historial internos pueden volver a Entradas; el estado inicial de Mi Wallet no tiene flecha.
+- Perfil: edición de datos vuelve mediante cancel(), igual que Cancelar; no navega fuera del perfil ni guarda el borrador.
+- Resultado de Fintoc: regreso interno explícito a Tragos, limpiando los parámetros del resultado; no vuelve al proveedor ni declara un pago. No se modificó su lógica de verificación.
+- Registro y recuperación: vuelta a iniciar sesión; login inicial sin nueva flecha.
+Administración:
+- Crear/editar evento y crear/editar trago tienen regreso visible.
+- Asistentes de eventos, promociones y listas: flecha al paso anterior; en paso inicial, al padre. Las guardas y funciones de los formularios se conservan.
+- Eventos: se transmite period=upcoming/past desde las tarjetas y acciones. El regreso del detalle conserva Próximos/Pasados usando una URL interna explícita. La clasificación, datos y validaciones no cambian.
+- Inventario: vistas internas e historial/recetas vuelven al ingrediente de contexto cuando lo hay, o al listado. Se conserva el regreso ya existente del detalle y de sus formularios.
+- Promociones: Historial y consulta de una promoción vuelven localmente a su pantalla propietaria.
+- Configuración: las subsecciones vuelven a General con setSection sin descartar el FormGroup.
+- Personal/Ventas: el cierre del detalle integrado muestra flecha de regreso y conserva el evento closePanel y el estado del listado.
+- Comisiones: el detalle emite un cierre local hacia la lista existente.
+- Listas: Estadísticas vuelve al listado. Embajadores: Invitados/Estadísticas vuelven a Mis listas.
+Personal y registro público:
+- Resultado del escáner: vuelve a la lectura con again(), sin registrar un canje/ingreso adicional. La pantalla inicial del escáner no recibe una flecha de salida.
+- La inscripción pública abierta desde administración o Embajadores lleva un indicador de origen de revisión (desde=admin/embajadores) y puede volver a ese padre explícito.
+- El enlace compartido sigue siendo neutral, sin ese parámetro. Una inscripción abierta directamente desde fuera de la app no muestra una flecha hacia un panel interno arbitrario. No hay nuevos permisos, autenticación o publicación de datos.
+
+4. ARCHIVOS
+Creados:
+- frontend/src/app/shared/view-back.component.ts
+- frontend/src/app/shared/view-back.component.spec.ts
+- docs/CHECKPOINT_NAVEGACION_INTERNA.txt
+- docs/visual-review/in-app-back/review.cjs, review.json y capturas.
+Modificados por esta corrección:
+- shared/shared-presentation.module.ts: declaración y exportación del control.
+- admin/events/admin-event-form.component.html, admin-events.component.ts/.html, admin-event-detail.component.html, admin-event-actions.component.html y admin-events-visual.spec.ts.
+- admin/drinks/admin-drink-form.component.html.
+- admin/inventory/admin-inventory.component.html y admin-inventory-detail.component.html.
+- admin/promotions/promotion-wizard.component.html y admin-promotions.component.html.
+- admin/settings/admin-settings.component.html.
+- admin/staff/admin-staff-detail.component.html.
+- admin/sales/admin-sale-panel.component.html.
+- admin/commissions/admin-commission-detail.component.ts/.html y admin-commission-list.component.html.
+- guest-lists/list-wizard.component.html, admin-lists.component.html, rrpp.component.html y public-list.component.ts/.html.
+- pages/perfil/perfil.component.html, pages/wallet/wallet.component.html/.spec.ts y pages/payment-result/payment-result.component.ts.
+- auth/access.component.html.
+- staff/staff-scan.component.html.
+Rutas relativas a frontend/src/app salvo indicación contraria. El inventario no incluye los cambios previos sin commit de otras entregas. No se modificaron los layouts del menú principal, modelos comerciales, backend, credenciales, dependencias o almacenamiento.
+
+5. PRUEBAS Y BUILDS
+Línea base Angular: 591/591 aprobadas.
+Suite final: npm test -- --watch=false --browsers=ChromeHeadless → 598/598 aprobadas.
+Siete pruebas nuevas: retroceso local sin navegar ni invocar history.back, regreso desde enlace directo a padre con contexto, respeto de guarda de salida, bloqueo mientras está ocupado, pantalla principal sin control, detalle de evento → Pasados y Wallet interno → Entradas sin volver a invocar getWallet.
+Se ajustaron expectativas de URL del detalle de eventos para su nuevo parámetro de contexto; no se retiraron pruebas de reglas comerciales.
+Build desarrollo: npm run build -- --configuration development aprobado; inicial 2,25 MB, administración lazy 918,66 kB.
+Build de despliegue local: API_URL=https://club-app-cbp5.vercel.app/api npm run build:deploy aprobado; inicial 845,08 kB, transferencia estimada 179,53 kB; administración lazy 492,10 kB.
+Persisten advertencias previas de tamaño/SCSS, CommonJS jsQR y selectores Bootstrap. Sin cambios de presupuestos ni errores bloqueantes en el build final. Build:deploy NO publica en Vercel.
+git diff --check aprobado.
+
+6. REVISIÓN REAL EN NAVEGADOR
+Chrome Headless real, perfil temporal. Evidencia en docs/visual-review/in-app-back/.
+48 capturas/combinaciones a 320/390/768/1280 px:
+- Wallet interno y edición de Perfil.
+- Detalle de evento y asistente de eventos.
+- Formulario de trago, asistente de promociones y de listas.
+- Inscripción abierta desde administración.
+- Historial de Inventario y subsección Configuración.
+- Resultado del escáner y registro de cliente.
+Comprobaciones adicionales:
+- Ausencia de la flecha en las cinco pantallas principales del cliente y diez estados iniciales administrativos.
+- Detalle de evento vuelve a Pasados.
+- Asistentes vuelven de paso sin perder nombre, selección o borrador; salida de evento cancelada por el usuario conserva el formulario, y la salida confirmada permite volver al listado.
+- Configuración conserva el nombre en borrador al volver de Identidad a General.
+- Detalles de Ventas, Personal y Comisiones se cierran localmente.
+- Historial de Inventario vuelve al ingrediente; registro público de revisión vuelve a Listas; resultado del escáner vuelve al código manual.
+- Registro vuelve a login; resultado de pago sin pedido vuelve a Tragos.
+Un marcador en window permaneció idéntico durante TODO el recorrido SPA, incluidas las salidas/cancelaciones: no se recargó el documento. No se utilizó Atrás del navegador para implementar estas flechas.
+Sin scroll horizontal, errores de consola, respuestas HTTP >=400 o escrituras HTTP en el recorrido final. No se crearon sesiones de pago ni canjes/ingresos adicionales. Una primera captura fue interrumpida por la recarga automática del servidor de desarrollo al recompilar; el recorrido final estable pasó completo.
+
+7. LÍMITES Y CIERRE
+Se conserva la navegación lógica al padre, no una vuelta arbitraria a cualquier pantalla visitada antes. Los detalles ya existentes con flecha se mantienen y los pasos internos utilizan su estado actual.
+Las confirmaciones de salida se mantienen donde ya existía una guarda; no se incorporó un nuevo sistema de guardado de borradores. Volver de paso conserva el formulario; confirmar salir de un formulario permite descartarlo conforme a sus reglas previas.
+La edición local de Perfil conserva la semántica de Cancelar. El módulo público solo conoce el origen de revisión indicado; no usa datos externos para decidir una ruta de regreso.
+No se certifica Safari/iPhone físico ni se repitió una prueba PWA offline completa. Las limitaciones DEMO y la falta de persistencia compartida continúan sin cambios.
+Sin cambios en Fintoc/Flask/Supabase/autenticación real, nuevas dependencias, commit, push o despliegue. Corrección entregada y detenida para revisión.
